@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>规则与帮助 · 齐民要术校园拼单平台</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="page">
+  <h1 class="page-title">规则与帮助</h1>
+  <div class="breadcrumb"><a href="index.html">首页</a> / 规则与帮助</div>
+
+  <div class="grid-2">
+    <a class="help-entry" href="rules.html">
+      <h3 class="section-title" style="margin-bottom:12px">平台规则</h3>
+      <p style="color:var(--muted);margin:0 0 8px">4.1 平台规则 · 最近更新 2026-11-01</p>
+      <p style="color:var(--muted);font-size:13px;margin:0">用户协议 / 外卖代收与配送免责说明 / 隐私政策 / 成团取消与退款规则 / 信用分与违规处罚规则</p>
+    </a>
+    <a class="help-entry" href="guide.html">
+      <h3 class="section-title" style="margin-bottom:12px">帮助指引</h3>
+      <p style="color:var(--muted);margin:0 0 8px">4.2 帮助指引 · 共五篇</p>
+      <p style="color:var(--muted);font-size:13px;margin:0">收款与退款 / 拼单发布规范 / 新手指引与常见问题 / 取货与分发 / 安全须知与纠纷处理</p>
+    </a>
+  </div>
+
+  <section class="card">
+    <h3 class="section-title">常见问题速查</h3>
+    <div class="faq-item"><div class="faq-q">1. 拼单人满了怎么取货？</div><div class="faq-a">发起人会在成团后于拼单详情页更新取货安排，报名后可在"我的—个人拼单管理"查看成团通知。</div></div>
+    <div class="faq-item"><div class="faq-q">2. 人没满可以取消吗？</div><div class="faq-a">可以。在"我的—个人拼单管理"对招募中的拼单点击取消，具体退款约定由参与双方自行协商。</div></div>
+    <div class="faq-item"><div class="faq-q">3. 外卖为什么只能送到取餐点？</div><div class="faq-a">受校园管理限制，外卖不能进入校园或楼栋，平台统一使用"外卖取餐点"作为取货地点。</div></div>
+    <div class="faq-item"><div class="faq-q">4. 信用分是怎么计算的？</div><div class="faq-a">完成拼单、按时取货、获得好评会加分；违规或无故取消会扣分。详见平台规则 4.1.05。</div></div>
+  </section>
+
+  <section class="card">
+    <h3 class="section-title">联系与反馈</h3>
+    <p style="color:var(--muted);margin:0">客服入口：<a href="mailto:support@qmzy.example">support@qmzy.example</a>　|　问题反馈：可在帮助指引页提交。</p>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="data/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-item'), function(it){
+    it.querySelector('.faq-q').addEventListener('click', function(){ it.classList.toggle('open'); });
+  });
+});
+</script>
+</body>
+</html>

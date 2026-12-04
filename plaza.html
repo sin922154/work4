@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拼单广场 · 齐民要术校园拼单平台</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="page">
+  <h1 class="page-title">拼单广场</h1>
+  <div class="breadcrumb"><a href="index.html">首页</a> / 拼单广场</div>
+
+  <div class="searchbar">
+    <input type="text" id="keyword" placeholder="搜索商品名称或关键词" aria-label="搜索商品">
+    <button class="btn" id="searchBtn">搜索</button>
+  </div>
+
+  <div class="plaza-layout">
+    <aside class="card flat filter-panel">
+      <div class="filter-group">
+        <h3>商品分类</h3>
+        <div id="catFilters"></div>
+      </div>
+      <div class="filter-group">
+        <h3>其他筛选</h3>
+        <select id="buildingFilter" aria-label="按楼栋筛选">
+          <option value="">全部楼栋</option>
+          <option value="南门">南门</option>
+          <option value="近邻宝">近邻宝</option>
+          <option value="本楼">本楼</option>
+          <option value="宿舍楼下">宿舍楼下</option>
+        </select>
+        <select id="stateFilter" aria-label="按状态筛选">
+          <option value="">全部状态</option>
+          <option value="招募中">招募中</option>
+          <option value="已成团">已成团</option>
+        </select>
+        <select id="sortFilter" aria-label="排序方式">
+          <option value="deadline">按截止时间</option>
+          <option value="priceAsc">按价格从低到高</option>
+          <option value="priceDesc">按价格从高到低</option>
+        </select>
+        <button class="clear-btn" id="clearBtn">清除筛选</button>
+      </div>
+    </aside>
+
+    <section>
+      <div class="result-head">
+        <h2 class="section-title" style="margin:0">拼单列表</h2>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="pindan-grid" id="list"></div>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+
+<script src="data/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var state = { cat: '', keyword: '', building: '', status: '', sort: 'deadline' };
+  var CATS = ['全部','餐饮','零食','日化','文具数码'];
+
+  function renderCats(){
+    document.getElementById('catFilters').innerHTML = CATS.map(function(c){
+      var v = c === '全部' ? '' : c;
+      return '<a class="filter-item' + (state.cat === v ? ' active' : '') + '" data-cat="' + v + '">' + c + '</a>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#catFilters .filter-item'), function(el){
+      el.addEventListener('click', function(){ state.cat = el.getAttribute('data-cat'); renderCats(); renderList(); });
+    });
+  }
+
+  function joinedCount(id){
+    return (QMZY.store.get('qmzy_joined', {}) || {})[id] || 0;
+  }
+
+  function cardHtml(d){
+    var price = d.price ? (d.price + ' 元 / 份') : '价格面议';
+    var target = parseInt(d.target || '0', 10);
+    var joined = joinedCount(d.id);
+    var meta = '截止：' + QMZY.formatDeadline(d) + '<br>取货：' + QMZY.esc(d.place || '校内自取点');
+    return '<article class="pindan-card">' +
+      '<div class="thumb">商品图片</div>' +
+      '<div class="info">' +
+        '<h3 class="name">' + QMZY.esc(d.name) + '<span class="tag">' + QMZY.esc(d.bucket || '其他') + '</span></h3>' +
+        '<div class="price">' + QMZY.esc(price) + '</div>' +
+        '<div class="meta">' + (target ? (joined + ' / ' + target + ' 人 · ') : '') + '招募中<br>' + meta + '</div>' +
+        '<a class="detail-link" href="detail.html?id=' + encodeURIComponent(d.id) + '">查看详情 →</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderList(){
+    var list = QMZY.allPindan().filter(function(d){
+      if (state.cat && d.bucket !== state.cat) return false;
+      if (state.keyword && (d.name + ' ' + d.desc + ' ' + (d.brand||'')).indexOf(state.keyword) < 0) return false;
+      if (state.building && (d.place || '').indexOf(state.building) < 0) return false;
+      if (state.status === '已成团' && parseInt(d.target||'0',10) > joinedCount(d.id)) return false;
+      if (state.status === '招募中' && parseInt(d.target||'0',10) > 0 && parseInt(d.target||'0',10) <= joinedCount(d.id)) return false;
+      return true;
+    });
+    if (state.sort === 'priceAsc') list.sort(function(a,b){ return (parseFloat(a.price)||999)-(parseFloat(b.price)||999); });
+    if (state.sort === 'priceDesc') list.sort(function(a,b){ return (parseFloat(b.price)||0)-(parseFloat(a.price)||0); });
+    document.getElementById('resultCount').textContent = '共 ' + list.length + ' 条结果';
+    document.getElementById('list').innerHTML = list.length
+      ? list.map(cardHtml).join('')
+      : '<div class="empty">没有找到符合条件的拼单，试试清除筛选或<a href="create.html">自行发布拼单</a>。</div>';
+  }
+
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    state.keyword = document.getElementById('keyword').value.trim(); renderList();
+  });
+  document.getElementById('keyword').addEventListener('keydown', function(e){
+    if (e.key === 'Enter') { state.keyword = this.value.trim(); renderList(); }
+  });
+  ['building','state','sort'].forEach(function(k){
+    document.getElementById(k + 'Filter').addEventListener('change', function(){
+      state[k === 'state' ? 'status' : k] = this.value; renderList();
+    });
+  });
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    state.cat=''; state.keyword=''; state.building=''; state.status=''; state.sort='deadline';
+    document.getElementById('keyword').value='';
+    document.getElementById('buildingFilter').value='';
+    document.getElementById('stateFilter').value='';
+    document.getElementById('sortFilter').value='deadline';
+    renderCats(); renderList();
+  });
+
+  renderCats(); renderList();
+})();
+</script>
+</body>
+</html>

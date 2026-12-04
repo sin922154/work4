@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>信用评价 · 齐民要术校园拼单平台</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="page">
+  <h1 class="page-title">信用评价</h1>
+  <div class="breadcrumb"><a href="index.html">首页</a> / <a href="mine.html">我的</a> / 信用评价</div>
+
+  <section class="account-card">
+    <div class="avatar">92</div>
+    <div>
+      <div style="font-size:18px;font-weight:700">信用分 92</div>
+      <div style="font-size:13px;color:var(--muted)">累计评价 12 条 · 好评率 96%</div>
+    </div>
+    <div class="account-stats">
+      <div class="stat"><b>12</b><span>累计评价</span></div>
+      <div class="stat"><b>96%</b><span>好评率</span></div>
+      <div class="stat"><b>+2</b><span>近三十天</span></div>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-tab="all">全部</div>
+    <div class="tab" data-tab="received">收到的</div>
+    <div class="tab" data-tab="sent">我发出的</div>
+  </div>
+
+  <div id="list"></div>
+</main>
+<div id="site-footer"></div>
+<script src="data/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var data = [
+    {type:'received', who:'参与者 小李', star:'★★★★★', text:'发起人按时到取货点分发，包装完好，下次还来。', date:'2026-11-28', pindan:'肯德基全家桶四人拼'},
+    {type:'received', who:'参与者 小王', star:'★★★★★', text:'沟通及时，人数满了第一时间通知，体验很好。', date:'2026-11-25', pindan:'蜜雪冰城四杯拼'},
+    {type:'sent', who:'发起人 小张', star:'★★★★☆', text:'参与者按时取货，配合度高。', date:'2026-11-22', pindan:'维达抽纸四人拼'},
+    {type:'received', who:'参与者 小陈', star:'★★★★★', text:'商品与描述一致，取货地点方便。', date:'2026-11-18', pindan:'山姆牛奶六人拆箱'}
+  ];
+  var tab = 'all';
+  function render(){
+    var items = data.filter(function(d){ return tab === 'all' || d.type === tab; });
+    document.getElementById('list').innerHTML = items.length ? items.map(function(d){
+      return '<div class="card" style="margin-bottom:12px">' +
+        '<div style="display:flex;justify-content:space-between"><strong>' + QMZY.esc(d.who) + '</strong><span style="color:#AC5006">' + d.star + '</span></div>' +
+        '<p style="color:var(--text);margin:8px 0">' + QMZY.esc(d.text) + '</p>' +
+        '<div style="font-size:12px;color:var(--muted2)">' + d.date + '　·　关联拼单：' + QMZY.esc(d.pindan) + '</div>' +
+      '</div>';
+    }).join('') : '<div class="empty">该分类下暂无评价记录。</div>';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs .tab'), function(el){
+    el.addEventListener('click', function(){
+      tab = el.getAttribute('data-tab');
+      Array.prototype.forEach.call(document.querySelectorAll('#tabs .tab'), function(x){ x.classList.remove('active'); });
+      el.classList.add('active'); render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

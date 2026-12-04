@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人资料设置 · 齐民要术校园拼单平台</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="page">
+  <h1 class="page-title">个人资料设置</h1>
+  <div class="breadcrumb"><a href="index.html">首页</a> / <a href="mine.html">我的</a> / 个人资料设置</div>
+
+  <form id="profileForm">
+    <section class="form-section">
+      <h3>头像与昵称</h3>
+      <div class="form-grid">
+        <div class="field"><label>昵称</label><input name="nickname" placeholder="请输入昵称" value="同学"></div>
+        <div class="field"><label>头像</label><input value="更换头像（占位）" disabled style="background:#F3F4F6"></div>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h3>基本信息</h3>
+      <div class="form-grid">
+        <div class="field"><label>姓名</label><input name="realname" placeholder="请输入姓名"></div>
+        <div class="field"><label>院系</label><input name="dept" placeholder="请输入院系"></div>
+        <div class="field"><label>年级</label><input name="grade" placeholder="请输入年级"></div>
+        <div class="field"><label>学号（只读）</label><input value="25000000" disabled style="background:#F3F4F6"></div>
+        <div class="field full"><label>个人简介</label><textarea name="bio" placeholder="简单介绍一下自己"></textarea></div>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h3>联系方式与可见性</h3>
+      <div class="form-grid">
+        <div class="field"><label>手机</label><input name="phone" placeholder="手机号码"></div>
+        <div class="field"><label>微信</label><input name="wechat" placeholder="微信号"></div>
+        <div class="field"><label>常用取货点</label><input name="pickup" placeholder="如：近邻宝"></div>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h3>隐私设置</h3>
+      <div class="form-grid">
+        <div class="field"><label><input type="checkbox" name="showPindan" checked style="width:auto;height:auto"> 谁能看到我的拼单</label></div>
+        <div class="field"><label><input type="checkbox" name="notify" checked style="width:auto;height:auto"> 接收成团通知</label></div>
+        <div class="field"><label><input type="checkbox" name="showCredit" checked style="width:auto;height:auto"> 公开我的评价</label></div>
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <a class="btn ghost" href="mine.html">取消</a>
+      <button class="btn ghost" type="button" id="draftBtn">保存草稿</button>
+      <button class="btn" type="submit">保存</button>
+    </div>
+  </form>
+</main>
+<div id="site-footer"></div>
+<script src="data/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var p = QMZY.store.get('qmzy_profile', {}) || {};
+  var form = document.getElementById('profileForm');
+  Object.keys(p).forEach(function(k){
+    var el = form.elements[k];
+    if (!el) return;
+    if (el.type === 'checkbox') el.checked = !!p[k]; else el.value = p[k];
+  });
+  function collect(){
+    var out = {};
+    ['nickname','realname','dept','grade','bio','phone','wechat','pickup'].forEach(function(k){ out[k] = form.elements[k].value; });
+    ['showPindan','notify','showCredit'].forEach(function(k){ out[k] = form.elements[k].checked; });
+    return out;
+  }
+  document.getElementById('draftBtn').addEventListener('click', function(){
+    QMZY.store.set('qmzy_profile', collect()); QMZY.toast('草稿已保存');
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    QMZY.store.set('qmzy_profile', collect());
+    QMZY.toast('资料已保存');
+    setTimeout(function(){ location.href = 'mine.html'; }, 500);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人拼单管理 · 齐民要术校园拼单平台</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="page">
+  <h1 class="page-title">个人拼单管理</h1>
+  <div class="breadcrumb"><a href="index.html">首页</a> / <a href="mine.html">我的</a> / 个人拼单管理</div>
+
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-tab="created">我发起的</div>
+    <div class="tab" data-tab="joined">我参与的</div>
+    <div class="tab" data-tab="notice">成团通知</div>
+  </div>
+  <div id="list"></div>
+</main>
+<div id="site-footer"></div>
+<script src="data/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var tab = 'created';
+  var created = QMZY.store.get('qmzy_created', []) || [];
+  var joinedMap = QMZY.store.get('qmzy_joined', {}) || {};
+  var joined = Object.keys(joinedMap).map(function(id){ return QMZY.findPindan(id); }).filter(Boolean);
+
+  function card(d, mode){
+    var target = parseInt(d.target || '0', 10);
+    var count = joinedMap[d.id] || 0;
+    var done = target > 0 && count >= target;
+    var ops = mode === 'created'
+      ? '<button class="btn ghost sm" data-act="urge">催单</button><button class="btn ghost sm" data-act="cancel">取消</button>'
+      : '<button class="btn ghost sm" data-act="quit">退出</button><a class="btn ghost sm" href="detail.html?id=' + encodeURIComponent(d.id) + '">查看详情</a>';
+    return '<div class="order-card">' +
+      '<div class="grow"><h4>' + QMZY.esc(d.name) + '<span class="state-pill' + (done ? ' done' : '') + '">' + (done ? '已成团' : '招募中') + '</span></h4>' +
+      '<div class="meta">' + (target ? (count + '/' + target + ' 人　·　') : '') + '截止：' + QMZY.esc(QMZY.formatDeadline(d)) + '　·　取货：' + QMZY.esc(d.place) + '</div></div>' +
+      '<div class="ops">' + ops + '</div>' +
+    '</div>';
+  }
+  function render(){
+    var html = '';
+    if (tab === 'created') {
+      var cs = QMZY.store.get('qmzy_created', []) || [];
+      html = cs.length ? cs.map(function(d){ return card(d, 'created'); }).join('') : empty();
+    } else if (tab === 'joined') {
+      html = joined.length ? joined.map(function(d){ return card(d, 'joined'); }).join('') : empty();
+    } else {
+      html = '<div class="card"><h3 class="section-title">成团通知</h3>' +
+        '<p style="color:var(--muted)">暂无通知。参与拼单达到成团人数后，这里会显示成团、配送、待取件、已完成等状态。</p></div>';
+    }
+    document.getElementById('list').innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll('.ops button'), function(b){
+      b.addEventListener('click', function(){
+        QMZY.toast(b.getAttribute('data-act') === 'cancel' ? '已取消该拼单' : '操作已记录');
+      });
+    });
+  }
+  function empty(){
+    return '<div class="empty">暂无记录。<a href="plaza.html">去拼单广场</a>看看有什么可以参加的。</div>';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs .tab'), function(el){
+    el.addEventListener('click', function(){
+      tab = el.getAttribute('data-tab');
+      Array.prototype.forEach.call(document.querySelectorAll('#tabs .tab'), function(x){ x.classList.remove('active'); });
+      el.classList.add('active'); render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

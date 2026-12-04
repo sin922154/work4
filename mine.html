@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的 · 齐民要术校园拼单平台</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="page">
+  <h1 class="page-title">我的</h1>
+  <div class="breadcrumb"><a href="index.html">首页</a> / 我的</div>
+
+  <section class="account-card">
+    <div class="avatar" id="avatar">同</div>
+    <div>
+      <div style="font-size:18px;font-weight:700" id="nickname">同学</div>
+      <div style="font-size:13px;color:var(--muted)" id="dept">北大在校学生</div>
+    </div>
+    <div class="account-stats">
+      <div class="stat"><b id="creditScore">92</b><span>信用分</span></div>
+      <div class="stat"><b id="ongoingCount">0</b><span>进行中的拼单</span></div>
+      <div class="stat"><b>0</b><span>待评价</span></div>
+    </div>
+  </section>
+
+  <div class="entry-grid">
+    <a class="entry" href="profile.html"><h4>个人资料设置</h4><p>基本信息、联系方式与隐私设置</p></a>
+    <a class="entry" href="credit.html"><h4>信用评价</h4><p>查看收到的评价与待评价记录</p></a>
+    <a class="entry" href="orders.html"><h4>个人拼单管理</h4><p>我发起的、我参与的与成团通知</p></a>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h3 class="section-title">待办提醒</h3>
+      <p style="color:var(--muted);margin:0">· 待取件：暂无</p>
+      <p style="color:var(--muted);margin:6px 0 0">· 待评价：暂无</p>
+      <p style="color:var(--muted);margin:6px 0 0">· 待确认收款：暂无</p>
+    </section>
+    <section class="card">
+      <h3 class="section-title">最近动态</h3>
+      <div id="recent"></div>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="data/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var p = QMZY.store.get('qmzy_profile', {}) || {};
+  if (p.nickname) document.getElementById('nickname').textContent = p.nickname;
+  if (p.nickname) document.getElementById('avatar').textContent = p.nickname.charAt(0);
+  if (p.dept) document.getElementById('dept').textContent = p.dept;
+
+  var created = QMZY.store.get('qmzy_created', []) || [];
+  var joined = QMZY.store.get('qmzy_joined', {}) || {};
+  document.getElementById('ongoingCount').textContent = created.length + Object.keys(joined).length;
+
+  var recent = created.slice(0,3).map(function(d){ return '· 我发起的：' + QMZY.esc(d.name); });
+  Object.keys(joined).slice(0,3).forEach(function(id){
+    var d = QMZY.findPindan(id);
+    if (d) recent.push('· 我参与的：' + QMZY.esc(d.name));
+  });
+  document.getElementById('recent').innerHTML = recent.length
+    ? recent.map(function(s){ return '<p style="color:var(--muted);margin:0 0 6px">' + s + '</p>'; }).join('')
+    : '<p style="color:var(--muted2);margin:0">暂无最近动态，去<a href="plaza.html">拼单广场</a>看看吧。</p>';
+})();
+</script>
+</body>
+</html>

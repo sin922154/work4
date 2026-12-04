@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>帮助指引 · 齐民要术校园拼单平台</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="page">
+  <h1 class="page-title">帮助指引</h1>
+  <div class="breadcrumb"><a href="index.html">首页</a> / <a href="help.html">规则与帮助</a> / 帮助指引</div>
+
+  <div class="searchbar">
+    <input type="text" id="guideSearch" placeholder="按关键词搜索指引与常见问题">
+    <button class="btn" id="guideSearchBtn">搜索</button>
+  </div>
+
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <h3>指引目录</h3>
+      <a href="#g-1" class="active">4.2.1 收款与退款</a>
+      <a href="#g-2">4.2.2 拼单发布规范</a>
+      <a href="#g-3">4.2.3 新手指引与常见问题</a>
+      <a href="#g-4">4.2.4 取货点与分发</a>
+      <a href="#g-5">4.2.5 安全须知与纠纷处理</a>
+    </aside>
+
+    <section class="doc-content" id="docContent">
+      <h2>帮助指引</h2>
+      <p style="color:var(--muted2)">目标：三步之内找到答案。</p>
+
+      <h3 id="g-1">4.2.1 收款与退款</h3>
+      <p>1. 发起人在发布拼单时说明付款方式；参与者报名后按约定付款。</p>
+      <p>2. 拼单取消或未成团时，由发起人按原渠道退还，平台不代收代付。</p>
+
+      <h3 id="g-2">4.2.2 拼单发布规范</h3>
+      <p>1. 填写商品名称、类别、每份价格、成团人数、截止时间与取货地点。</p>
+      <p>2. 截止时间可选具体时间或"人满即截止"；取货地点为必填项。</p>
+      <p>3. 发布前请阅读平台规则，不使用虚假或违规商品信息。</p>
+
+      <h3 id="g-3">4.2.3 新手指引与常见问题</h3>
+      <p>1. 想参加：首页点击"寻找拼单" → 拼单广场筛选 → 查看详情 → 参与拼单 → 在"我的"跟进进度。</p>
+      <p>2. 想发起：首页点击"发布拼单" → 填写表单 → 确认发布 → 在"我的拼单"追踪名单。</p>
+
+      <h3 id="g-4">4.2.4 取货点与分发</h3>
+      <p>1. 常见取货点包括南门外卖取餐点、近邻宝、南门快递柜与各楼栋取货点。</p>
+      <p>2. 发起人到货后应在详情页与成团通知中更新取货安排，参与者按通知取货。</p>
+
+      <h3 id="g-5">4.2.5 安全须知与纠纷处理</h3>
+      <p>1. 数码类商品建议当面验货后再签收；大件商品请自备袋子或小推车。</p>
+      <p>2. 发生纠纷时先由双方协商，协商不成可通过"联系与反馈"提交问题，平台协助调解。</p>
+
+      <h3>常见问题</h3>
+      <div class="faq-item"><div class="faq-q">如何修改我发布的拼单？</div><div class="faq-a">在"我的—个人拼单管理—我发起的"中找到对应拼单进行操作。</div></div>
+      <div class="faq-item"><div class="faq-q">取货地点可以改吗？</div><div class="faq-a">发布后取货地点以详情页为准，如需变更请由发起人通知所有参与者。</div></div>
+      <div class="faq-item"><div class="faq-q">信用分多久更新一次？</div><div class="faq-a">评价完成后即时更新，近三十天变化可在信用评价页查看。</div></div>
+
+      <p style="margin-top:24px">联系入口：<a href="mailto:support@qmzy.example">联系客服</a>　|　<a href="help.html">提交问题反馈</a></p>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="data/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-item'), function(it){
+    it.querySelector('.faq-q').addEventListener('click', function(){ it.classList.toggle('open'); });
+  });
+  var links = document.querySelectorAll('.doc-sidebar a');
+  Array.prototype.forEach.call(links, function(a){
+    a.addEventListener('click', function(){
+      Array.prototype.forEach.call(links, function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+  function search(){
+    var kw = document.getElementById('guideSearch').value.trim();
+    if (!kw) { QMZY.toast('请输入关键词'); return; }
+    var content = document.getElementById('docContent');
+    if (content.textContent.indexOf(kw) >= 0) QMZY.toast('已找到相关内容，见右侧正文');
+    else QMZY.toast('未找到相关指引，请换个关键词');
+  }
+  document.getElementById('guideSearchBtn').addEventListener('click', search);
+  document.getElementById('guideSearch').addEventListener('keydown', function(e){ if (e.key === 'Enter') search(); });
+});
+</script>
+</body>
+</html>

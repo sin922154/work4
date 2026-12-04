@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拼单详情 · 齐民要术校园拼单平台</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="page">
+  <div class="breadcrumb"><a href="index.html">首页</a> / <a href="plaza.html">拼单广场</a> / 拼单详情</div>
+  <div id="detail"></div>
+</main>
+<div id="site-footer"></div>
+
+<script src="data/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  var id = params.get('id') || '';
+  var d = QMZY.findPindan(id);
+  var box = document.getElementById('detail');
+  if (!d) {
+    box.innerHTML = '<div class="empty">未找到该拼单。<a href="plaza.html">返回拼单广场</a></div>';
+    return;
+  }
+  var target = parseInt(d.target || '0', 10);
+  var joinedMap = QMZY.store.get('qmzy_joined', {}) || {};
+  var joined = joinedMap[d.id] || 0;
+  var isDone = target > 0 && joined >= target;
+  var pct = target > 0 ? Math.min(100, Math.round(joined / target * 100)) : 0;
+
+  var created = QMZY.store.get('qmzy_created', []) || [];
+  var isMine = created.some(function(x){ return x.id === d.id; });
+
+  box.innerHTML =
+    '<div class="detail-top">' +
+      '<div class="detail-image">商品图片</div>' +
+      '<div>' +
+        '<h1 class="detail-name">' + QMZY.esc(d.name) + '</h1>' +
+        '<div class="detail-price">' + (d.price ? '¥' + QMZY.esc(d.price) + ' / 份' : '价格面议') + '</div>' +
+        '<div class="detail-spec">商品类别：' + QMZY.esc(d.goods || d.bucket || '其他') + '　　商品规格：' + QMZY.esc(d.brand || '见拼单说明') + '</div>' +
+        '<div class="progress-box">' +
+          '<div class="progress-head"><strong>拼单进度</strong><span class="state">' + (isDone ? '已成团' : '拼单中') + '</span></div>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+          '<div class="progress-foot">当前 ' + joined + ' 人 / 目标 ' + (target || '—') + ' 人　·　截止：' + QMZY.esc(QMZY.formatDeadline(d)) + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="grid-3">' +
+      '<div class="card"><h3 class="section-title">取货信息</h3><p style="color:var(--muted);margin:0">取货地点：' + QMZY.esc(d.place) + '<br>取货时间：到货后通知</p></div>' +
+      '<div class="card"><h3 class="section-title">发起者信息</h3><p style="color:var(--muted);margin:0">发起者：校园用户 A<br>信用分：92</p><p style="margin:8px 0 0"><a href="credit.html">查看信用评价 →</a></p></div>' +
+      '<div class="card"><h3 class="section-title">拼单说明</h3><p style="color:var(--muted);margin:0">' + QMZY.esc((d.desc || '').slice(0, 90)) + '<br>付款由参与双方自行约定。</p></div>' +
+    '</div>' +
+    '<p style="color:var(--muted);font-size:13px">报名后可在"我的"查看进度。</p>' +
+    '<div class="detail-actions">' +
+      '<a class="btn ghost" href="plaza.html">返回列表</a>' +
+      (isMine
+        ? '<a class="btn ghost" href="orders.html">管理我的拼单</a>'
+        : '<button class="btn" id="joinBtn"' + (isDone ? ' disabled' : '') + '>' + (isDone ? '已成团' : '参与拼单') + '</button>') +
+    '</div>';
+
+  var joinBtn = document.getElementById('joinBtn');
+  if (joinBtn) joinBtn.addEventListener('click', function(){
+    joinedMap[d.id] = (joinedMap[d.id] || 0) + 1;
+    QMZY.store.set('qmzy_joined', joinedMap);
+    QMZY.toast('已加入拼单，正在跳转到"我的拼单"');
+    setTimeout(function(){ location.href = 'orders.html'; }, 600);
+  });
+})();
+</script>
+</body>
+</html>
