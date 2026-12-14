@@ -1,0 +1,2750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>齐民要术校园拼单平台</title>
+<link rel="icon" href="assets/images/favicon.png" type="image/png">
+<style>
+/* 齐民要术校园拼单平台 — 全站样式
+   依据作业三页面设计说明：0—2号页用 Logo 青色 #007F87 与主操作，价格深橙 #AC5006；
+   3—4号页用深蓝 #1F4E79 作导航选中态与标题色。白底、深灰文字、浅灰细框。 */
+:root{
+  --teal:#007F87;
+  --teal-dark:#006A71;
+  --blue:#1F4E79;
+  --orange:#AC5006;
+  --ink:#263338;
+  --text:#222222;
+  --muted:#777777;
+  --muted2:#999999;
+  --line:#E5E7EB;
+  --line2:#D1D5DB;
+  --bg:#FFFFFF;
+  --bgsoft:#FBFBFC;
+  --shadow:0 1px 3px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--text);
+  background:var(--bgsoft);
+  font-size:14px;
+  line-height:1.6;
+}
+a{color:var(--teal);text-decoration:none;}
+a:hover{text-decoration:underline;}
+img{max-width:100%;}
+
+/* 顶部全局导航：72 高、白底、底边 1 像素分隔线 */
+.site-header{
+  height:72px;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 48px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:var(--ink);}
+.brand:hover{text-decoration:none;}
+.brand .logo{
+  width:34px;height:34px;border-radius:8px;background:var(--teal);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:700;letter-spacing:-1px;
+}
+.brand .sub{font-size:12px;color:var(--muted2);font-weight:400;margin-left:2px;}
+.nav{display:flex;align-items:center;gap:28px;height:100%;}
+.nav a{
+  font-size:15px;color:var(--text);height:100%;
+  display:flex;align-items:center;position:relative;
+}
+.nav a:hover{text-decoration:none;color:var(--teal);}
+.nav a.active{color:var(--blue);font-weight:600;}
+.nav a.active::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--blue);
+}
+.nav .user-chip{
+  font-size:13px;color:var(--muted);border-left:1px solid var(--line);
+  padding-left:20px;margin-left:4px;
+}
+
+/* 页面容器 */
+.page{max-width:1080px;margin:0 auto;padding:32px 24px 64px;}
+.page-title{font-size:26px;font-weight:700;color:var(--ink);margin:0 0 4px;}
+.breadcrumb{font-size:13px;color:var(--muted2);margin-bottom:24px;}
+.breadcrumb a{color:var(--muted);}
+.section-title{font-size:17px;font-weight:700;color:var(--ink);margin:0 0 14px;}
+
+/* 通用卡片 / 区块 */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:8px;
+  padding:20px;box-shadow:var(--shadow);margin-bottom:24px;
+}
+.card.flat{box-shadow:none;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.row{display:flex;gap:16px;}
+.row .grow{flex:1;}
+
+/* 按钮 */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:40px;padding:0 20px;border-radius:6px;font-size:15px;
+  border:1px solid var(--teal);background:var(--teal);color:#fff;
+  cursor:pointer;font-family:inherit;transition:.15s;
+}
+.btn:hover{background:var(--teal-dark);text-decoration:none;}
+.btn.ghost{background:#fff;color:var(--teal);}
+.btn.ghost:hover{background:#F0FAFA;}
+.btn.sm{height:32px;padding:0 14px;font-size:13px;}
+.btn.block{width:100%;}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+
+/* 首页 */
+.hero{
+  background:#F2FAFA;border:1px solid #DCEFEF;border-radius:10px;
+  padding:56px 60px;margin-top:24px;display:flex;align-items:center;
+  justify-content:space-between;gap:40px;min-height:300px;
+}
+.hero h1{font-size:44px;line-height:1.25;color:var(--ink);margin:0 0 12px;font-weight:700;}
+.hero .slogan{font-size:20px;color:var(--teal);font-weight:700;margin:0 0 12px;}
+.hero .intro{font-size:15px;color:var(--muted);margin:0 0 32px;}
+.hero .actions{display:flex;gap:16px;}
+.hero .hero-art{
+  width:220px;height:220px;flex:0 0 220px;border-radius:50%;
+  background:#fff;border:1px solid #DCEFEF;display:flex;align-items:center;
+  justify-content:center;font-size:64px;
+}
+.site-footer{
+  border-top:1px solid var(--line);background:#fff;padding:24px 48px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:13px;color:var(--muted2);
+}
+.site-footer .links{display:flex;gap:18px;}
+
+/* 列表页 */
+.plaza-layout{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;}
+.searchbar{display:flex;gap:12px;margin-bottom:20px;}
+.searchbar input{
+  flex:1;height:44px;border:1px solid var(--line2);border-radius:6px;
+  padding:0 14px;font-size:15px;font-family:inherit;
+}
+.searchbar input:focus{outline:none;border-color:var(--teal);}
+.filter-panel h3{font-size:15px;font-weight:700;margin:0 0 10px;color:var(--ink);}
+.filter-group{margin-bottom:24px;}
+.filter-item{
+  display:block;padding:8px 12px;border-radius:5px;cursor:pointer;font-size:14px;color:var(--text);
+}
+.filter-item:hover{background:var(--bgsoft);text-decoration:none;}
+.filter-item.active{background:#EDF7F7;color:var(--teal);font-weight:600;}
+.filter-panel select{
+  width:100%;height:36px;border:1px solid var(--line2);border-radius:5px;
+  padding:0 8px;margin-bottom:10px;font-size:13px;font-family:inherit;background:#fff;
+}
+.clear-btn{background:none;border:none;color:var(--teal);font-size:13px;cursor:pointer;padding:4px 0;}
+.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.result-count{font-size:13px;color:var(--muted2);}
+.pindan-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.pindan-card{
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;
+  display:flex;gap:14px;box-shadow:var(--shadow);
+}
+.pindan-card:hover{border-color:var(--teal);}
+.thumb{
+  width:76px;height:76px;flex:0 0 76px;background:#F3F4F6;border:1px solid var(--line);
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  color:var(--muted2);font-size:12px;text-align:center;
+}
+.pindan-card .info{flex:1;min-width:0;}
+.pindan-card .name{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 4px;}
+.pindan-card .price{font-size:20px;font-weight:700;color:var(--orange);margin:0 0 6px;}
+.pindan-card .price small{font-size:12px;font-weight:400;color:var(--muted);}
+.pindan-card .meta{font-size:12px;color:var(--muted);line-height:1.7;}
+.pindan-card .detail-link{font-size:13px;color:var(--teal);display:inline-block;margin-top:6px;}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#EDF7F7;color:var(--teal);margin-left:6px;}
+.tag.state{background:#EBF3FA;color:var(--blue);}
+.empty{padding:48px 20px;text-align:center;color:var(--muted2);background:#fff;border:1px dashed var(--line2);border-radius:8px;}
+
+/* 详情页 */
+.detail-top{display:grid;grid-template-columns:42% 1fr;gap:32px;margin-bottom:24px;}
+.detail-image{
+  height:300px;background:#F3F4F6;border:1px solid var(--line);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;color:var(--muted2);
+}
+.detail-name{font-size:40px;font-weight:700;color:var(--ink);margin:0 0 6px;}
+.detail-price{font-size:32px;font-weight:700;color:var(--orange);margin:0 0 16px;}
+.detail-spec{font-size:14px;color:var(--muted);margin-bottom:20px;}
+.progress-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px;}
+.progress-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.progress-head strong{font-size:15px;color:var(--ink);}
+.progress-head .state{color:var(--blue);font-size:14px;font-weight:600;}
+.progress-track{height:8px;background:#E9ECEF;border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--teal);border-radius:4px;}
+.progress-foot{font-size:13px;color:var(--muted);margin-top:8px;}
+.detail-actions{display:flex;gap:14px;justify-content:flex-end;margin-top:24px;}
+
+/* 表单 */
+.form-section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:20px;}
+.form-section h3{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 16px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field.full{grid-column:1 / -1;}
+.field label{font-size:14px;font-weight:600;color:var(--ink);}
+.field label .req{color:#C0392B;}
+.field input,.field select,.field textarea{
+  height:40px;border:1px solid var(--line2);border-radius:5px;padding:0 12px;
+  font-size:14px;font-family:inherit;color:var(--text);background:#fff;
+}
+.field textarea{height:88px;padding:10px 12px;resize:vertical;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);}
+.field .hint{font-size:12px;color:var(--muted2);}
+.form-actions{display:flex;justify-content:flex-end;gap:14px;margin-top:8px;}
+.form-note{font-size:13px;color:var(--muted);margin:16px 0 0;}
+
+/* 我的 / 个人中心 */
+.account-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px 28px;display:flex;align-items:center;gap:24px;margin-bottom:24px;}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;}
+.account-stats{display:flex;gap:40px;margin-left:auto;}
+.stat{text-align:center;}
+.stat b{display:block;font-size:22px;color:var(--blue);}
+.stat span{font-size:12px;color:var(--muted);}
+.entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+.entry{
+  background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px;
+  display:block;color:var(--ink);box-shadow:var(--shadow);
+}
+.entry:hover{border-color:var(--teal);text-decoration:none;}
+.entry h4{margin:0 0 6px;font-size:16px;}
+.entry p{margin:0;font-size:13px;color:var(--muted);}
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:20px;}
+.tab{padding:10px 18px;cursor:pointer;font-size:14px;color:var(--muted);border-bottom:2px solid transparent;}
+.tab.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:600;}
+.order-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin-bottom:12px;display:flex;align-items:center;gap:16px;}
+.order-card .grow{flex:1;}
+.order-card h4{margin:0 0 4px;font-size:15px;}
+.order-card .meta{font-size:12px;color:var(--muted);}
+.order-card .ops{display:flex;gap:8px;}
+.state-pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:12px;background:#EBF3FA;color:var(--blue);}
+.state-pill.done{background:#E8F5E9;color:#2E7D32;}
+
+/* 规则 / 帮助 */
+.doc-layout{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:start;}
+.doc-sidebar{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;position:sticky;top:96px;}
+.doc-sidebar h3{font-size:15px;margin:0 0 12px;color:var(--ink);}
+.doc-sidebar a{display:block;padding:8px 10px;border-radius:5px;font-size:13px;color:var(--text);}
+.doc-sidebar a:hover,.doc-sidebar a.active{background:#EDF7F7;color:var(--teal);text-decoration:none;}
+.doc-content{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 32px;min-height:420px;}
+.doc-content h2{font-size:20px;color:var(--ink);margin:0 0 6px;}
+.doc-content h3{font-size:16px;color:var(--blue);margin:24px 0 8px;}
+.doc-content p{font-size:14px;color:var(--text);margin:8px 0;}
+.doc-content .version{font-size:12px;color:var(--muted2);border-top:1px solid var(--line);margin-top:28px;padding-top:14px;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{padding:12px 0;font-weight:600;cursor:pointer;font-size:14px;}
+.faq-a{display:none;padding:0 0 14px;color:var(--muted);font-size:13px;}
+.faq-item.open .faq-a{display:block;}
+.help-entry{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px;display:block;color:var(--ink);}
+.help-entry:hover{border-color:var(--teal);text-decoration:none;}
+
+/* 提示 */
+.toast{
+  position:fixed;left:50%;bottom:40px;transform:translateX(-50%);
+  background:var(--ink);color:#fff;padding:12px 24px;border-radius:6px;
+  font-size:14px;z-index:100;opacity:0;pointer-events:none;transition:.2s;
+}
+.toast.show{opacity:1;}
+
+/* 移动端：导航折叠为底部五项 tabBar */
+@media (max-width:760px){
+  .site-header{padding:0 16px;height:60px;}
+  .nav{display:none;}
+  .nav .user-chip{display:none;}
+  .page{padding:20px 14px 90px;}
+  .hero{padding:32px 22px;flex-direction:column;align-items:flex-start;min-height:auto;}
+  .hero h1{font-size:30px;}
+  .hero .hero-art{display:none;}
+  .grid-2,.grid-3,.pindan-grid,.detail-top,.form-grid,.plaza-layout,.doc-layout{grid-template-columns:1fr;}
+  .entry-grid{grid-template-columns:1fr;}
+  .filter-panel{display:block;}
+  .detail-name{font-size:28px;}
+  .site-footer{padding:18px 16px 90px;flex-direction:column;gap:8px;align-items:flex-start;}
+  .mobile-tabbar{
+    display:flex;position:fixed;bottom:0;left:0;right:0;height:60px;background:#fff;
+    border-top:1px solid var(--line);z-index:30;align-items:center;justify-content:space-around;
+  }
+  .mobile-tabbar a{font-size:11px;color:var(--muted);text-align:center;flex:1;}
+  .mobile-tabbar a.active{color:var(--teal);font-weight:600;}
+  .account-stats{gap:18px;}
+}
+.mobile-tabbar{display:none;}
+
+/* ================================================================
+   齐民要术校园拼单平台 · 新版视觉层
+   （在原 style.css 之后加载，只做覆盖与增强，不动原有结构）
+   ================================================================ */
+
+/* ---------- 视图切换 ---------- */
+.view{display:none;}
+
+/* ---------- 全局质感 ---------- */
+body{
+  color:var(--text);-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1200px 520px at 6% -12%,#E2F5EF 0%,transparent 62%),
+    radial-gradient(1000px 460px at 102% -4%,#FBEFE1 0%,transparent 58%),
+    radial-gradient(900px 520px at 50% 108%,#EDF7F4 0%,transparent 60%),
+    #F7FCFA;
+  background-attachment:fixed;
+}
+.page{max-width:1120px;padding:34px 28px 80px;}
+a{transition:color .15s;}
+
+/* ---------- 顶部导航 ---------- */
+.site-header{
+  height:76px;padding:0 44px;
+  background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:saturate(180%) blur(8px);
+  backdrop-filter:saturate(180%) blur(8px);
+  border-bottom:1px solid #EDF1F2;
+  box-shadow:0 1px 0 rgba(16,44,51,.03);
+}
+.brand{gap:12px;}
+.brand .logo-img{width:38px;height:38px;flex:0 0 38px;border-radius:10px;object-fit:cover;mix-blend-mode:multiply;}
+.brand .brand-text{display:flex;flex-direction:column;justify-content:center;line-height:1.15;}
+.brand .bt-row{display:block;font-size:19px;font-weight:800;letter-spacing:.2px;color:#12262C;}
+.brand .sub{font-size:11.5px;color:#98A7AB;font-weight:500;margin-left:6px;letter-spacing:1px;}
+.brand .bt-slogan{display:block;font-size:11px;font-weight:500;color:#0E8A92;letter-spacing:.6px;margin-top:4px;}
+
+.nav{gap:30px;}
+.nav a{font-size:14.5px;font-weight:500;color:#435256;}
+.nav a:hover{color:#0E8A92;}
+.nav a.active{color:#12262C;font-weight:700;}
+.nav a.active::after{height:2px;background:#0E8A92;bottom:18px;border-radius:2px;}
+.nav .user-chip{display:flex;align-items:center;font-size:13px;color:#7A8A8E;border-left:1px solid #E7EDEE;padding-left:18px;margin-left:6px;white-space:nowrap;}
+.nav .user-chip .logout{font-size:12px;color:#A6B4B7;margin-left:10px;white-space:nowrap;}
+.nav .user-chip .logout:hover{color:#0E8A92;}
+
+/* ---------- 首页主视觉 ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:1.12fr .88fr;align-items:center;
+  gap:56px;min-height:430px;
+  padding:68px 64px 60px;margin-top:26px;
+  background:linear-gradient(158deg,#FFFFFF 0%,#F5FBFB 58%,#EDF6F6 100%);
+  border:1px solid #E4EFEF;border-radius:26px;
+  box-shadow:0 30px 70px -40px rgba(0,86,96,.45);
+}
+.hero::before{
+  content:"";position:absolute;right:-140px;top:-190px;width:560px;height:560px;
+  background:radial-gradient(circle,rgba(0,163,172,.16),rgba(0,163,172,0) 66%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;left:-120px;bottom:-220px;width:420px;height:420px;
+  background:radial-gradient(circle,rgba(31,78,121,.08),rgba(31,78,121,0) 68%);
+  pointer-events:none;
+}
+.hero-copy{position:relative;z-index:1;}
+.hero h1{font-size:inherit;margin:0;font-weight:inherit;}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;font-weight:600;letter-spacing:2.4px;color:#0C7D85;
+  margin:0 0 20px;
+}
+.eyebrow::before{content:"";width:24px;height:2px;border-radius:2px;background:linear-gradient(90deg,#00A5AE,#7FD3D7);}
+
+/* 站名：主标题大号衬线 + 副标题拉开字距 */
+.hero-title{margin:0 0 0;}
+.hero-title .t-main{
+  display:block;
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+  font-size:clamp(42px,4.7vw,60px);
+  font-weight:800;letter-spacing:-.5px;line-height:1.04;
+  color:#0F2930;
+  text-shadow:0 1px 0 rgba(255,255,255,.6);
+}
+.hero-title .t-sub{
+  display:block;margin-top:16px;
+  font-size:clamp(13px,1.25vw,15.5px);font-weight:600;
+  letter-spacing:7px;color:#7D9195;
+}
+
+.hero .slogan{
+  font-size:19.5px;font-weight:700;color:#0C7D85;
+  margin:26px 0 16px;padding-left:15px;
+  border-left:3px solid #12A9B2;line-height:1.5;
+  letter-spacing:.4px;
+}
+.hero .intro{
+  font-size:14.5px;line-height:1.95;color:#64767B;
+  margin:0 0 30px;max-width:470px;
+}
+.hero .actions{display:flex;gap:14px;}
+.hero .btn{
+  height:47px;padding:0 30px;border-radius:999px;font-size:15px;font-weight:600;
+  letter-spacing:.3px;
+}
+.hero .btn:not(.ghost){
+  background:linear-gradient(135deg,#00A3AC 0%,#007F87 100%);
+  border-color:transparent;
+  box-shadow:0 14px 26px -14px rgba(0,127,135,.85);
+}
+.hero .btn:not(.ghost):hover{filter:brightness(1.05);transform:translateY(-1px);}
+.hero .btn.ghost{background:#fff;border-color:#D6E4E5;color:#0C6B72;}
+.hero .btn.ghost:hover{background:#F4FBFB;border-color:#BCDBDD;}
+
+.hero-meta{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  margin:28px 0 0;font-size:12.5px;color:#82959A;
+}
+.hero-meta b{font-weight:700;color:#0E7C84;}
+.hero-meta i{font-style:normal;color:#CBD8DA;}
+
+/* 右侧 logo 舞台 */
+.hero .hero-art{
+  position:relative;z-index:1;
+  width:auto;height:auto;flex:none;padding:0;border:none;border-radius:0;background:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero .hero-art::before{
+  content:"";position:absolute;inset:-18px;
+  border:1px dashed rgba(0,163,172,.28);border-radius:30px;
+  transform:rotate(-3deg);
+}
+.hero .hero-art img{
+  width:100%;max-width:300px;height:auto;display:block;
+}
+
+/* ---------- 通用标题 ---------- */
+.page-title{font-size:29px;font-weight:800;letter-spacing:-.4px;color:#12262C;margin:0 0 6px;}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#A3B1B4;margin-bottom:26px;letter-spacing:.2px;}
+.breadcrumb a{color:#7C8E92;}
+.breadcrumb a:hover{color:#0E8A92;}
+.breadcrumb .bc-sep{color:#CFDCDD;font-size:11px;}
+.breadcrumb .bc-here{color:#0F2930;font-weight:600;}
+.breadcrumb [data-tip]{position:relative;}
+.breadcrumb [data-tip]:hover::after{
+  content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);
+  width:max-content;max-width:270px;white-space:normal;text-align:left;
+  background:#16323A;color:#E8F3F3;font-size:11.5px;font-weight:400;line-height:1.6;
+  padding:7px 11px;border-radius:9px;letter-spacing:0;
+  box-shadow:0 14px 30px -16px rgba(5,35,42,.9);z-index:40;pointer-events:none;
+}
+.breadcrumb [data-tip]:hover::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);
+  border:6px solid transparent;border-top-color:#16323A;z-index:41;pointer-events:none;
+}
+.breadcrumb [data-tip]:first-child:hover::after{left:0;transform:none;}
+.breadcrumb [data-tip]:first-child:hover::before{left:14px;transform:none;}
+.section-title{font-size:16.5px;font-weight:700;color:#12262C;letter-spacing:.2px;}
+
+/* ---------- 卡片 ---------- */
+.card{
+  border:1px solid #EBF1F1;border-radius:14px;padding:24px;
+  box-shadow:0 10px 30px -24px rgba(10,44,52,.55);
+}
+.pindan-card{
+  border:1px solid #EBF1F1;border-radius:14px;padding:16px;
+  box-shadow:0 12px 30px -26px rgba(10,44,52,.6);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  background:#fff;
+}
+.pindan-card:hover{
+  transform:translateY(-3px);
+  border-color:#CFE5E6;
+  box-shadow:0 24px 42px -28px rgba(0,86,96,.75);
+}
+.pindan-card .name{font-size:15px;font-weight:700;letter-spacing:.1px;}
+.pindan-card .price{font-size:21px;letter-spacing:-.3px;}
+.pindan-card .meta{color:#7D8F93;}
+.tag{background:#EDF7F7;color:#0E7C84;font-weight:500;}
+
+/* ---------- 按钮 / 表单 ---------- */
+.btn{border-radius:9px;font-weight:600;letter-spacing:.2px;}
+.btn.ghost{border-color:#D8E4E5;}
+.btn.ghost:hover{background:#F4FBFB;}
+.field input,.field select,.field textarea{border-color:#DDE6E7;border-radius:8px;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#00A3AC;box-shadow:0 0 0 3px rgba(0,163,172,.12);}
+.form-section{border-color:#EBF1F1;border-radius:14px;box-shadow:0 10px 30px -26px rgba(10,44,52,.5);}
+.searchbar input{border-radius:10px;border-color:#DDE6E7;}
+.searchbar input:focus{border-color:#00A3AC;box-shadow:0 0 0 3px rgba(0,163,172,.12);}
+
+/* ---------- 列表缩略图 / 详情大图 ---------- */
+img.thumb{
+  width:76px;height:76px;flex:0 0 76px;object-fit:cover;display:block;
+  border:1px solid #EDF1F2;border-radius:10px;background:#F7F9F9;
+}
+.thumb.noimg{color:#9AA9AC;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.detail-media img.detail-img{
+  width:100%;height:320px;object-fit:cover;display:block;
+  border:1px solid #EDF1F2;border-radius:16px;background:#F7F9F9;
+  box-shadow:0 24px 50px -34px rgba(0,70,80,.7);
+}
+.detail-name{font-size:34px;font-weight:800;letter-spacing:-.6px;color:#12262C;}
+.detail-price{font-size:30px;letter-spacing:-.5px;}
+.progress-box{border-color:#EBF1F1;border-radius:12px;}
+
+/* ---------- 筛选面板 ---------- */
+.filter-panel{
+  border-radius:14px;
+  position:sticky;top:96px;align-self:start;
+  max-height:calc(100vh - 120px);overflow:auto;
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:saturate(160%) blur(6px);
+  backdrop-filter:saturate(160%) blur(6px);
+  box-shadow:0 16px 40px -32px rgba(10,60,68,.7);
+}
+.filter-panel::-webkit-scrollbar{width:6px;}
+.filter-panel::-webkit-scrollbar-thumb{background:#DCE9E8;border-radius:3px;}
+.searchbar{
+  position:sticky;top:76px;z-index:6;
+  background:rgba(249,252,251,.95);
+  -webkit-backdrop-filter:saturate(160%) blur(8px);
+  backdrop-filter:saturate(160%) blur(8px);
+  padding:12px 0;margin:0 0 8px;
+}
+.filter-item{border-radius:8px;color:#4A5A5E;}
+.filter-item.active{background:#EAF7F7;color:#0B767E;font-weight:700;}
+.filter-panel select{border-color:#DDE6E7;border-radius:8px;}
+.filter-hint{font-size:12px;color:#0E8A92;margin:-2px 0 10px;line-height:1.6;}
+.doc-sidebar a{cursor:pointer;}
+
+/* ---------- 顶栏 登录/注册 ---------- */
+.auth-btns{display:flex;align-items:center;gap:14px;border-left:1px solid #E7EDEE;padding-left:18px;margin-left:6px;}
+.auth-btn{font-size:14px;color:#0E7C84;font-weight:600;padding:6px 10px;border-radius:8px;}
+.auth-btn:hover{background:#F0F9F8;}
+.auth-btn.primary{
+  background:#008C8C;color:#fff;padding:8px 20px;border-radius:999px;
+  box-shadow:0 6px 16px -8px rgba(0,110,115,.9);
+}
+.auth-btn.primary:hover{background:#007B7B;}
+.auth-btn.primary.active{background:#00696B;}
+
+/* ---------- 登录 / 注册 ---------- */
+#v-login{display:flex;justify-content:center;}
+.auth-page{padding:44px 0 78px;width:100%;display:flex;justify-content:center;}
+.auth-card{
+  width:100%;max-width:580px;background:#fff;text-align:center;
+  border:1px solid #EAF1F0;border-radius:24px;
+  padding:46px 52px 38px;
+  box-shadow:0 46px 90px -62px rgba(6,70,78,.85);
+}
+.auth-logo{width:150px;height:auto;display:block;margin:0 auto 16px;}
+.auth-title{font-size:34px;font-weight:800;color:#173A3B;margin:0 0 10px;letter-spacing:-.6px;}
+.auth-sub{font-size:14px;color:#8FA1A4;margin:0 0 30px;line-height:1.6;}
+.auth-form{text-align:left;}
+.auth-form[hidden]{display:none;}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;}
+.auth-grid .field.full{grid-column:1 / -1;}
+.auth-form .field{margin-bottom:18px;}
+.auth-form label{font-size:13.5px;color:#2A4045;margin-bottom:9px;display:block;font-weight:700;}
+.inp{position:relative;}
+.inp .ico{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-size:14px;opacity:.55;line-height:1;
+}
+.auth-form input{
+  width:100%;height:50px;border:1px solid #E2EAEA;border-radius:9px;
+  padding:0 14px 0 44px;font-size:14.5px;color:#22343A;background:#fff;font-family:inherit;
+}
+.auth-form input::placeholder{color:#A9B7B9;}
+.auth-form input:focus{outline:none;border-color:#12A9B2;box-shadow:0 0 0 3px rgba(18,169,178,.12);}
+.auth-error{min-height:16px;font-size:12.5px;color:#C0392B;margin:0 0 8px;}
+.auth-submit{height:52px;font-size:16.5px;border-radius:9px;margin-top:2px;}
+.known-users{
+  border:1px dashed #D9E7E5;border-radius:12px;padding:14px 16px;margin-top:24px;
+  text-align:center;background:#FBFDFC;
+}
+.known-title{font-size:12px;color:#93A4A7;margin:0 0 10px;}
+.known-list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.known-chip{
+  border:1px solid #E3ECEB;background:#fff;color:#3C5A5E;border-radius:999px;
+  padding:6px 14px;font-size:12.5px;cursor:pointer;font-family:inherit;
+}
+.known-chip:hover{border-color:#12A9B2;color:#0E7C84;}
+/* ---------- 首页下方板块 ---------- */
+.home-block{margin-top:56px;}
+.home-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;}
+.home-h2{font-size:19px;font-weight:800;letter-spacing:-.2px;color:#12262C;margin:0;}
+.home-h2::before{
+  content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:#12A9B2;margin-right:10px;transform:translateY(-3px);
+}
+.home-more{font-size:13px;color:#7C8E92;}
+.home-more:hover{color:#0E8A92;text-decoration:none;}
+
+.cat-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.cat-tile{
+  position:relative;display:block;padding:24px 22px 22px;
+  background:#fff;border:1px solid #EBF1F1;border-radius:16px;
+  color:#12262C;box-shadow:0 14px 34px -30px rgba(10,44,52,.8);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  overflow:hidden;
+}
+.cat-tile:hover{
+  transform:translateY(-3px);border-color:#CFE5E6;text-decoration:none;
+  box-shadow:0 26px 44px -30px rgba(0,86,96,.8);
+}
+.cat-tile b{display:block;font-size:17px;font-weight:800;letter-spacing:.2px;margin-bottom:8px;}
+.cat-tile span{display:block;font-size:12.5px;line-height:1.7;color:#7D8F93;min-height:42px;}
+.cat-tile em{
+  position:absolute;right:18px;top:16px;font-style:normal;
+  font-size:12px;font-weight:700;color:#0E7C84;
+  background:#EDF7F7;border-radius:20px;padding:2px 10px;
+}
+.cat-tile::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,#00A3AC,#8FD8DB);opacity:0;transition:opacity .18s ease;
+}
+.cat-tile:hover::after{opacity:1;}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.step{
+  padding:26px 24px;background:#fff;border:1px solid #EBF1F1;border-radius:16px;
+  box-shadow:0 14px 34px -30px rgba(10,44,52,.8);
+}
+.step-no{
+  display:block;font-size:12px;font-weight:800;letter-spacing:2px;
+  color:#0E7C84;margin-bottom:14px;
+}
+.step h3{margin:0 0 8px;font-size:16px;font-weight:800;color:#12262C;}
+.step p{margin:0;font-size:13px;line-height:1.85;color:#7D8F93;}
+
+/* ---------- 页脚 ---------- */
+.site-footer{
+  border-top:1px solid #EDF1F2;background:#F9FBFB;
+  padding:26px 44px;font-size:12.5px;color:#93A3A7;
+}
+.site-footer .links a{color:#6F8387;}
+
+/* ---------- 移动端 ---------- */
+@media (max-width:760px){
+  .site-header{height:66px;padding:0 16px;}
+  .brand .logo-img{width:32px;height:32px;flex:0 0 32px;border-radius:9px;}
+  .brand .bt-row{font-size:16.5px;}
+  .brand .bt-slogan{font-size:10px;letter-spacing:.2px;}
+  .hero{
+    grid-template-columns:1fr;gap:26px;
+    padding:34px 22px 30px;min-height:auto;border-radius:18px;margin-top:14px;
+  }
+  .hero .hero-art{order:-1;}
+  .hero .hero-art img{max-width:150px;border-radius:14px;}
+  .hero .hero-art::before{inset:-10px;border-radius:20px;}
+  .hero-title .t-main{font-size:34px;}
+  .hero-title .t-sub{font-size:12px;letter-spacing:5px;margin-top:10px;}
+  .hero .slogan{font-size:16px;}
+  .hero .intro{font-size:14px;margin-bottom:24px;}
+  .hero .btn{height:44px;padding:0 22px;}
+  .hero-meta{margin-top:22px;}
+  .page{padding:18px 14px 92px;}
+  .page-title{font-size:24px;}
+  .auth-btns{gap:8px;padding-left:12px;}
+  .auth-btn{padding:6px 8px;font-size:13px;}
+  .auth-btn.primary{padding:7px 15px;}
+  .auth-page{padding:20px 0 40px;}
+  .auth-card{padding:30px 20px 26px;border-radius:18px;}
+  .auth-logo{width:110px;}
+  .auth-title{font-size:26px;}
+  .auth-sub{font-size:13px;margin-bottom:22px;}
+  .auth-grid{grid-template-columns:1fr;gap:0;}
+  .auth-form input{height:46px;}
+  .searchbar{top:66px;padding:10px 0;margin-bottom:6px;}
+  .filter-panel{position:static;max-height:none;backdrop-filter:none;}
+  #catFilters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;}
+  #catFilters .filter-item{flex:0 0 auto;white-space:nowrap;}
+}
+
+/* 顶栏按钮：去掉原导航的 active 下划线，改成轻底色 */
+.nav .auth-btn.active{color:#007B7B;background:#E9F6F5;}
+.nav .auth-btn.active::after{display:none;}
+.nav .auth-btn.primary{background:#fff;color:#008C8C;border:1.5px solid #008C8C;box-shadow:none;padding:6.5px 18px;}
+.nav .auth-btn.primary:hover{background:#EAF7F6;}
+.nav .auth-btn.primary.active{background:#008C8C;color:#fff;}
+.nav .auth-btn.primary.active::after{display:none;}
+@media (max-width:760px){
+  .nav{display:flex;gap:6px;}
+  .nav a[data-nav]{display:none;}
+  .nav .auth-btns{border-left:0;padding-left:0;margin-left:0;}
+}
+
+/* ---------- 子页面顶部横幅（含轻微动效） ---------- */
+.subhero{
+  position:relative;overflow:hidden;margin:8px 0 24px;min-height:172px;
+  border:1px solid #E7EFEC;border-radius:22px;background:#F6FAF8;
+  box-shadow:0 34px 70px -58px rgba(8,64,72,.95);
+  display:flex;align-items:flex-end;
+}
+.sub-art{
+  position:absolute;inset:-3% -4%;background-repeat:no-repeat;
+  background-position:right center;background-size:cover;
+  animation:subArtDrift 70s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.subhero[data-art="a"] .sub-art{background-image:url(assets/images/subhero_a.jpg);}
+.subhero[data-art="b"] .sub-art{background-image:url(assets/images/subhero_b.jpg);background-position:right 40% center;}
+.subhero[data-art="c"] .sub-art{background-image:url(assets/images/subhero_c.jpg);}
+.subhero[data-art="d"] .sub-art{background-image:url(assets/images/subhero_d.jpg);}
+.subhero[data-art="e"] .sub-art{background-image:url(assets/images/subhero_e.jpg);background-position:100% 8%;}
+.subhero[data-art="f"] .sub-art{background-image:url(assets/images/subhero_f.jpg);}
+.subhero::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(96deg,#FCFEFD 0%,rgba(252,254,253,.96) 32%,rgba(252,254,253,.72) 54%,rgba(252,254,253,.18) 76%,rgba(252,254,253,0) 92%);
+}
+/* 一层会缓慢飘动的薄雾，速度极慢，几乎感觉不到 */
+.subhero::after{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(46% 120% at 16% 42%,rgba(255,255,255,.80),rgba(255,255,255,0) 64%),
+    radial-gradient(38% 92% at 60% 84%,rgba(0,140,140,.09),rgba(0,140,140,0) 70%),
+    radial-gradient(30% 82% at 88% 16%,rgba(240,178,122,.09),rgba(240,178,122,0) 74%);
+  animation:subMist 42s ease-in-out infinite alternate;
+  will-change:transform,opacity;
+}
+.subhero-in{position:relative;z-index:2;padding:34px 34px 28px;width:100%;}
+.subhero .page-title{
+  margin:0 0 12px;font-family:"Songti SC","Noto Serif SC",serif;
+  font-size:clamp(28px,2.6vw,38px);font-weight:800;letter-spacing:-.6px;color:#10292E;
+}
+.subhero .breadcrumb{margin:0;}
+.subhero .breadcrumb a,.subhero .breadcrumb span{font-size:12.5px;}
+
+@keyframes subArtDrift{
+  0%{transform:scale(1.03) translate3d(0,0,0);}
+  100%{transform:scale(1.09) translate3d(-1.3%,-.7%,0);}
+}
+@keyframes subMist{
+  0%{transform:translate3d(-1.1%,0,0);opacity:.72;}
+  50%{opacity:.95;}
+  100%{transform:translate3d(1.5%,-1.1%,0);opacity:.66;}
+}
+@keyframes heroGlowA{
+  0%{transform:translate3d(0,0,0) scale(1);opacity:.9;}
+  100%{transform:translate3d(-26px,20px,0) scale(1.09);opacity:1;}
+}
+@keyframes heroGlowB{
+  0%{transform:translate3d(0,0,0) scale(1);opacity:.85;}
+  100%{transform:translate3d(22px,-16px,0) scale(1.07);opacity:1;}
+}
+/* 首页两团柔光也慢慢挪，像呼吸 */
+.hero::before{animation:heroGlowA 30s ease-in-out infinite alternate;}
+.hero::after{animation:heroGlowB 38s ease-in-out infinite alternate;}
+
+@media (max-width:760px){
+  .subhero{min-height:126px;border-radius:16px;margin-bottom:16px;}
+  .sub-art,
+  .subhero[data-art="b"] .sub-art{background-position:84% center;}
+  .subhero::before{background:linear-gradient(96deg,rgba(252,254,253,.99) 0%,rgba(252,254,253,.97) 52%,rgba(252,254,253,.72) 76%,rgba(252,254,253,.15) 100%);}
+  .subhero-in{padding:22px 18px 18px;}
+  .subhero .page-title{font-size:24px;margin-bottom:8px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .sub-art,.subhero::after,.hero::before,.hero::after{animation:none !important;}
+}
+</style>
+<script>try{localStorage.setItem("qmzy_user",JSON.stringify({username:"jiashuxin",nickname:"贾同学"}));}catch(e){}</script><script>setTimeout(function(){var a=document.querySelector("#v-plaza .sub-art");var h=document.querySelector(".hero");var r=a?getComputedStyle(a):null;
+document.title="ART="+(a?a.getAttribute("data-art"):"none")+" anim="+(r?r.animationName+"/"+r.animationDuration:"-")+" img="+(r?r.backgroundImage.slice(-24):"-")+" hero="+(h?getComputedStyle(h,"::before").animationName:"-");},900);</script></head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#/home">
+    <img class="logo-img" src="assets/images/logo-mark.png" alt="齐民要术">
+    <span class="brand-text"><span class="bt-row">齐民要术<span class="sub">校园拼单</span></span><span class="bt-slogan">就缺你一个，人齐就开团！</span></span>
+  </a>
+  <nav class="nav" id="mainNav">
+    <a href="#/home" data-nav="home">首页</a>
+    <a href="#/plaza" data-nav="plaza">拼单广场</a>
+    <a href="#/create" data-nav="create">发布拼单</a>
+    <a href="#/mine" data-nav="mine">我的</a>
+    <a href="#/help" data-nav="help">规则与帮助</a>
+    <span class="auth-btns" id="authBtns">
+      <a href="#/login" class="auth-btn" id="navLogin">登录</a>
+      <a href="#/login?tab=register" class="auth-btn primary" id="navRegister">注册</a>
+    </span>
+    <span class="user-chip" id="userChip"><span id="chipName">同学</span><a href="#/login" id="logoutLink" class="logout">退出</a></span>
+  </nav>
+</header>
+
+<main class="page">
+
+  <!-- ========== 登录 / 注册 ========== -->
+  <!-- ========== 登录 / 注册 ========== -->
+  <section class="view" id="v-login">
+    <div class="auth-page">
+      <div class="auth-card">
+        <img class="auth-logo" src="assets/images/logo.png" alt="齐民要术校园拼单平台标志">
+        <h1 class="auth-title" id="authTitle">欢迎回来</h1>
+        <p class="auth-sub" id="authSub">登录齐民要术，继续你的校园拼单</p>
+
+        <form id="loginForm" class="auth-form" novalidate autocomplete="off">
+          <div class="field">
+            <label for="loginUser">用户名 / 昵称</label>
+            <div class="inp"><span class="ico">👤</span>
+              <input id="loginUser" name="login_user_field" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="请输入注册时的用户名或昵称">
+            </div>
+          </div>
+          <div class="field">
+            <label for="loginPwd">密码</label>
+            <div class="inp"><span class="ico">🔒</span>
+              <input id="loginPwd" name="login_pwd_field" type="text" autocomplete="off" placeholder="请输入注册时设置的密码">
+            </div>
+          </div>
+          <p class="auth-error" id="loginError" role="alert"></p>
+          <button class="btn block auth-submit" type="submit">登录</button>
+        </form>
+
+        <form id="registerForm" class="auth-form" novalidate autocomplete="off" hidden>
+          <div class="auth-grid">
+            <div class="field">
+              <label for="regUser">用户名 <span class="req">*</span></label>
+              <div class="inp"><span class="ico">👤</span>
+                <input id="regUser" name="reg_user_field" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="2 个字符以上，中英文都行">
+              </div>
+            </div>
+            <div class="field">
+              <label for="regNick">昵称</label>
+              <div class="inp"><span class="ico">✏️</span>
+                <input id="regNick" name="reg_nick_field" autocomplete="off" placeholder="默认与用户名相同">
+              </div>
+            </div>
+            <div class="field">
+              <label for="regPwd">密码 <span class="req">*</span></label>
+              <div class="inp"><span class="ico">🔒</span>
+                <input id="regPwd" name="reg_pwd_field" type="text" autocomplete="off" placeholder="至少6位">
+              </div>
+            </div>
+            <div class="field">
+              <label for="regPwd2">确认密码 <span class="req">*</span></label>
+              <div class="inp"><span class="ico">🔒</span>
+                <input id="regPwd2" name="reg_pwd2_field" type="text" autocomplete="off" placeholder="再次输入密码">
+              </div>
+            </div>
+            <div class="field full">
+              <label for="regDept">院系</label>
+              <div class="inp"><span class="ico">🏫</span>
+                <input id="regDept" name="reg_dept_field" autocomplete="off" placeholder="如：信息管理系（选填）">
+              </div>
+            </div>
+            <div class="field full">
+              <label for="regFloor">楼层</label>
+              <div class="inp"><span class="ico">🏢</span>
+                <input id="regFloor" name="reg_floor_field" autocomplete="off" placeholder="如：30楼，1—30 楼（选填）">
+              </div>
+            </div>
+          </div>
+          <p class="auth-error" id="registerError" role="alert"></p>
+          <button class="btn block auth-submit" type="submit">注册并登录</button>
+        </form>
+
+        <div class="known-users" id="knownUsers" hidden>
+          <p class="known-title">本机已注册的账号（点击可填入用户名）</p>
+          <div class="known-list" id="knownList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ========== 首页 ========== -->
+  <section class="view" id="v-home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">北京大学 · 校园拼单信息共享</p>
+        <h1 class="hero-title"><span class="t-main">齐民要术</span><span class="t-sub">校园拼单平台</span></h1>
+        <p class="slogan">就缺你一个，人齐就开团！</p>
+        <p class="intro">同楼、同院、同一栋宿舍的人凑一单：凑起送价、拆箱分摊、满减拼团，钱自己走，平台只帮您把人和单子对上。</p>
+        <div class="actions">
+          <a class="btn" href="#/plaza">寻找拼单</a>
+          <a class="btn ghost" href="#/create">发布拼单</a>
+        </div>
+        <p class="hero-meta">已收录 <b id="metaCount">80</b> 条拼单 <i>/</i> 4 个商品分类 <i>/</i> 5 类取货点</p>
+      </div>
+      <div class="hero-art">
+        <img src="assets/images/logo.png" alt="齐民要术校园拼单平台标志">
+      </div>
+    </section>
+
+    <section class="home-block">
+      <div class="home-head">
+        <h2 class="home-h2">按分类逛一逛</h2>
+        <a class="home-more" href="#/plaza">全部拼单 →</a>
+      </div>
+      <div class="cat-tiles">
+        <a class="cat-tile" href="#/plaza?cat=餐饮"><b>餐饮</b><span>外卖、食堂、奶茶，凑起送价</span><em data-cat-count="餐饮">—</em></a>
+        <a class="cat-tile" href="#/plaza?cat=零食"><b>零食</b><span>整箱拆零、囤货分装</span><em data-cat-count="零食">—</em></a>
+        <a class="cat-tile" href="#/plaza?cat=日用品"><b>日用品</b><span>纸巾、洗衣液、抽纸囤货</span><em data-cat-count="日用品">—</em></a>
+        <a class="cat-tile" href="#/plaza?cat=文具数码"><b>文具数码</b><span>配件、打印耗材、开学装备</span><em data-cat-count="文具数码">—</em></a>
+      </div>
+    </section>
+
+    <section class="home-block">
+      <div class="home-head">
+        <h2 class="home-h2">三步就能拼上一单</h2>
+        <a class="home-more" href="#/guide">看帮助指引 →</a>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-no">01</span><h3>挑一单</h3><p>在拼单广场按分类、楼栋、截止时间筛，看看取货点离您近不近。</p></div>
+        <div class="step"><span class="step-no">02</span><h3>报个名</h3><p>点进详情看清规格和取货安排，人数没满就能参与，进度随时可看。</p></div>
+        <div class="step"><span class="step-no">03</span><h3>到点去取</h3><p>成团后按通知到取货点分摊取货，钱由参与者自行结算，平台不代收。</p></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ========== 拼单广场 ========== -->
+  <section class="view" id="v-plaza">
+    <h1 class="page-title">拼单广场</h1>
+    <nav class="breadcrumb" aria-label="面包屑"><a href="#/home" data-tip="回到平台首页：看介绍、四大分类入口和三步拼单说明">首页</a><span class="bc-sep">/</span><span class="bc-here" data-tip="你正处在拼单广场：所有 80 条拼单都在这儿，按分类、楼栋、状态筛">拼单广场</span></nav>
+
+    <div class="searchbar">
+      <input type="text" id="keyword" placeholder="搜索商品名称或关键词" aria-label="搜索商品">
+      <button class="btn" id="searchBtn">搜索</button>
+    </div>
+
+    <div class="plaza-layout">
+      <aside class="card flat filter-panel">
+        <div class="filter-group">
+          <h3>商品分类</h3>
+          <div id="catFilters"></div>
+        </div>
+        <div class="filter-group">
+          <h3>其他筛选</h3>
+          <select id="buildingFilter" aria-label="按楼栋筛选">
+            <option value="">全部楼栋</option>
+            <option value="南门">南门</option>
+            <option value="近邻宝">近邻宝</option>
+            <option value="本楼">本楼</option>
+            <option value="宿舍楼下">宿舍楼下</option>
+          </select>
+          <p class="filter-hint" id="floorHint"></p>
+          <select id="stateFilter" aria-label="按状态筛选">
+            <option value="">全部状态</option>
+            <option value="招募中">招募中</option>
+            <option value="已成团">已成团</option>
+          </select>
+          <select id="sortFilter" aria-label="排序方式">
+            <option value="deadline">按截止时间</option>
+            <option value="priceAsc">按价格从低到高</option>
+            <option value="priceDesc">按价格从高到低</option>
+          </select>
+          <button class="clear-btn" id="clearBtn">清除筛选</button>
+        </div>
+      </aside>
+
+      <section>
+        <div class="result-head">
+          <h2 class="section-title" style="margin:0">拼单列表</h2>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+        <div class="pindan-grid" id="plazaList">
+      <article class="pindan-card" data-id="1.1.3.30" data-bucket="零食" data-price="9.9" data-target="5" data-search="乐事薯片分享装五人拼 乐事分享装薯片（原味＋红烩＋烧烤）70g×3 包为一组，5 人各一组，人均 9.9 元；到近邻宝自取，追剧解馋用。 乐事薯片">
+        <img class="thumb" src="assets/images/products/051.jpg" alt="乐事薯片分享装五人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">乐事薯片分享装五人拼<span class="tag">零食</span></h3>
+          <div class="price">9.9 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.30"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.30">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.31" data-bucket="零食" data-price="15" data-target="6" data-search="奥利奥饼干整箱六人分 奥利奥原味夹心饼干整箱（约 40 小包），6 人各 6—7 包，人均 15 元；常温保存不用冰箱，南门快递柜自取。 奥利奥饼干">
+        <img class="thumb" src="assets/images/products/052.jpg" alt="奥利奥饼干整箱六人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">奥利奥饼干整箱六人分<span class="tag">零食</span></h3>
+          <div class="price">15 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.31"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.31">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.32" data-bucket="零食" data-price="18" data-target="4" data-search="德芙巧克力分享装四人拼 德芙丝滑牛奶巧克力分享装（约 24 块），4 人各 6 块，人均 18 元；常温存放，天冷不容易化，近邻宝自取。 德芙巧克力">
+        <img class="thumb" src="assets/images/products/053.jpg" alt="德芙巧克力分享装四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">德芙巧克力分享装四人拼<span class="tag">零食</span></h3>
+          <div class="price">18 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.32"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.32">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.33" data-bucket="零食" data-price="16" data-target="4" data-search="卫龙辣条大礼包四人拼 卫龙辣条大礼包（魔芋爽＋亲嘴烧＋大面筋），4 人各一份，人均 16 元；开袋即食，宿舍追剧加餐，南门快递柜取。 卫龙辣条">
+        <img class="thumb" src="assets/images/products/054.jpg" alt="卫龙辣条大礼包四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">卫龙辣条大礼包四人拼<span class="tag">零食</span></h3>
+          <div class="price">16 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.33"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.33">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.34" data-bucket="零食" data-price="22" data-target="4" data-search="三只松鼠肉脯四人拼 三只松鼠猪肉脯整袋（约 300g），4 人各 1 袋，人均 22 元；独立小包装好分，近邻宝自取。 三只松鼠肉脯">
+        <img class="thumb" src="assets/images/products/055.jpg" alt="三只松鼠肉脯四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">三只松鼠肉脯四人拼<span class="tag">零食</span></h3>
+          <div class="price">22 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.34"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.34">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.35" data-bucket="零食" data-price="13" data-target="5" data-search="旺旺雪饼整箱五人分 旺旺雪饼大礼包整箱，5 人各一包，人均 13 元；酥脆不占地方，课间垫一口，32 楼大厅取货点。 旺旺雪饼">
+        <img class="thumb" src="assets/images/products/056.jpg" alt="旺旺雪饼整箱五人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">旺旺雪饼整箱五人分<span class="tag">零食</span></h3>
+          <div class="price">13 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.35"></span><br>截止：人满即截止<br>取货：32 楼大厅取货点</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.35">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.36" data-bucket="零食" data-price="9" data-target="6" data-search="喜之郎果冻整箱六人分 喜之郎什锦果冻整箱（约 30 个），6 人各 5 个，人均 9 元；独立包装好分，常温不用冰箱，南门快递柜取。 喜之郎果冻">
+        <img class="thumb" src="assets/images/products/057.jpg" alt="喜之郎果冻整箱六人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">喜之郎果冻整箱六人分<span class="tag">零食</span></h3>
+          <div class="price">9 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.36"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.36">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.37" data-bucket="零食" data-price="8.5" data-target="6" data-search="可口可乐整箱六人分 可口可乐 330ml×24 罐整箱，6 人各 4 罐，人均 8.5 元；宿舍聚餐用，箱子重建议两人搬，近邻宝自取。 可口可乐">
+        <img class="thumb" src="assets/images/products/058.jpg" alt="可口可乐整箱六人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">可口可乐整箱六人分<span class="tag">零食</span></h3>
+          <div class="price">8.5 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.37"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.37">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.38" data-bucket="零食" data-price="8.5" data-target="6" data-search="雪碧整箱六人分 雪碧 330ml×24 罐整箱，6 人各 4 罐，人均 8.5 元；和可乐错开拼，冰镇更爽，南门快递柜取。 雪碧">
+        <img class="thumb" src="assets/images/products/059.jpg" alt="雪碧整箱六人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">雪碧整箱六人分<span class="tag">零食</span></h3>
+          <div class="price">8.5 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.38"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.38">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.39" data-bucket="零食" data-price="10" data-target="6" data-search="元气森林气泡水六人拼 元气森林白桃味气泡水 480ml×15 瓶整箱，6 人各 2—3 瓶，人均 10 元；0 糖 0 卡，健身党友好 元气森林气泡水">
+        <img class="thumb" src="assets/images/products/060.jpg" alt="元气森林气泡水六人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">元气森林气泡水六人拼<span class="tag">零食</span></h3>
+          <div class="price">10 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.39"></span><br>截止：人满即截止<br>取货：校内自取点</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.39">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.40" data-bucket="零食" data-price="11" data-target="4" data-search="农夫果园果汁四人拼 农夫果园混合果蔬汁 500ml×15 瓶整箱，4 人各 3—4 瓶，人均 11 元；补维 C 用，南门快递柜自取。 农夫果园果汁">
+        <img class="thumb" src="assets/images/products/061.jpg" alt="农夫果园果汁四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">农夫果园果汁四人拼<span class="tag">零食</span></h3>
+          <div class="price">11 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.40"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.40">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.41" data-bucket="零食" data-price="13" data-target="6" data-search="椰树椰奶六人拆箱 椰树牌椰汁 245ml×24 盒整箱，6 人各 4 盒，人均 13 元；常温可存，早餐饮品，近邻宝取。 椰树椰奶">
+        <img class="thumb" src="assets/images/products/062.jpg" alt="椰树椰奶六人拆箱" loading="lazy">
+        <div class="info">
+          <h3 class="name">椰树椰奶六人拆箱<span class="tag">零食</span></h3>
+          <div class="price">13 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.41"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.41">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.42" data-bucket="零食" data-price="12" data-target="6" data-search="维他豆奶六人拼 维他奶原味豆奶 250ml×24 盒整箱，6 人各 4 盒，人均 12 元；植物蛋白，乳糖不耐也能喝，南门快递柜取。 维他豆奶">
+        <img class="thumb" src="assets/images/products/063.jpg" alt="维他豆奶六人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">维他豆奶六人拼<span class="tag">零食</span></h3>
+          <div class="price">12 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.42"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.42">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.43" data-bucket="零食" data-price="11" data-target="6" data-search="王老吉凉茶六人分 王老吉凉茶 310ml×24 罐整箱，6 人各 4 罐，人均 11 元；吃火锅麻辣烫配着喝，近邻宝自取。 王老吉凉茶">
+        <img class="thumb" src="assets/images/products/064.jpg" alt="王老吉凉茶六人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">王老吉凉茶六人分<span class="tag">零食</span></h3>
+          <div class="price">11 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.43"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.43">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.44" data-bucket="日用品" data-price="9" data-target="5" data-search="高露洁牙膏五人拼 高露洁牙膏 5 支装（不同功效），5 人各 1 支，人均 9 元；宿舍分用，独立包装好分，南门快递柜取。 高露洁牙膏">
+        <img class="thumb" src="assets/images/products/065.jpg" alt="高露洁牙膏五人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">高露洁牙膏五人拼<span class="tag">日用品</span></h3>
+          <div class="price">9 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.44"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.44">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.45" data-bucket="日用品" data-price="18" data-target="4" data-search="舒肤佳沐浴露四人拼 舒肤佳沐浴露家庭装 1L×2 瓶，4 人拼单减运费，人均 18 元；宿舍共用，近邻宝取货，瓶子重需自备袋子。 舒肤佳沐浴露">
+        <img class="thumb" src="assets/images/products/066.jpg" alt="舒肤佳沐浴露四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">舒肤佳沐浴露四人拼<span class="tag">日用品</span></h3>
+          <div class="price">18 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.45"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.45">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.46" data-bucket="日用品" data-price="32" data-target="2" data-search="海飞丝洗发水两人拼 海飞丝去屑洗发水 750ml×2 瓶，2 人各 1 瓶，人均 32 元；拼单比单买划算，南门快递柜取。 海飞丝洗发水">
+        <img class="thumb" src="assets/images/products/067.jpg" alt="海飞丝洗发水两人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">海飞丝洗发水两人拼<span class="tag">日用品</span></h3>
+          <div class="price">32 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.46"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.46">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.47" data-bucket="日用品" data-price="15" data-target="4" data-search="金纺柔顺剂四人拼 金纺衣物柔顺剂 4L 桶装，4 人分装各 1L，人均 15 元；洗衣机烘干后衣服不硬，近邻宝取，需自备分装瓶。 金纺柔顺剂">
+        <img class="thumb" src="assets/images/products/068.jpg" alt="金纺柔顺剂四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">金纺柔顺剂四人拼<span class="tag">日用品</span></h3>
+          <div class="price">15 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.47"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.47">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.48" data-bucket="日用品" data-price="13" data-target="6" data-search="全棉时代洗脸巾六人拼 全棉时代洗脸巾 100 抽×6 包，6 人各 1 包，人均 13 元；棉柔不掉絮，宿舍洁面用，南门快递柜取。 全棉时代洗脸巾">
+        <img class="thumb" src="assets/images/products/069.jpg" alt="全棉时代洗脸巾六人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">全棉时代洗脸巾六人拼<span class="tag">日用品</span></h3>
+          <div class="price">13 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.48"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.48">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.49" data-bucket="日用品" data-price="9" data-target="6" data-search="洁丽雅毛巾六人拼 洁丽雅纯棉毛巾 6 条装，6 人各 1 条，人均 9 元；宿舍换新毛巾，独立包装卫生，近邻宝取。 洁丽雅毛巾">
+        <img class="thumb" src="assets/images/products/070.jpg" alt="洁丽雅毛巾六人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">洁丽雅毛巾六人拼<span class="tag">日用品</span></h3>
+          <div class="price">9 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.49"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.49">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.50" data-bucket="日用品" data-price="11" data-target="6" data-search="袜子整盒六人分 男士纯棉袜子 12 双整盒，6 人各 2 双，人均 11 元；四季款，宿舍囤着换洗，南门快递柜取。 袜子">
+        <img class="thumb" src="assets/images/products/071.jpg" alt="袜子整盒六人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">袜子整盒六人分<span class="tag">日用品</span></h3>
+          <div class="price">11 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.50"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.50">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.51" data-bucket="日用品" data-price="6" data-target="6" data-search="垃圾袋整卷六人分 加厚垃圾袋 100 只×3 卷，6 人各半卷，人均 6 元；宿舍值日用，近邻宝取，轻便好拿。 垃圾袋">
+        <img class="thumb" src="assets/images/products/072.jpg" alt="垃圾袋整卷六人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">垃圾袋整卷六人分<span class="tag">日用品</span></h3>
+          <div class="price">6 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.51"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.51">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.52" data-bucket="日用品" data-price="12" data-target="4" data-search="宿舍拖鞋四人拼 居家凉拖鞋 4 双装（不同码），4 人各 1 双，人均 12 元；宿舍洗澡穿，南门快递柜取。 宿舍拖鞋">
+        <img class="thumb" src="assets/images/products/073.jpg" alt="宿舍拖鞋四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">宿舍拖鞋四人拼<span class="tag">日用品</span></h3>
+          <div class="price">12 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.52"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.52">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.53" data-bucket="文具数码" data-price="8" data-target="5" data-search="晨光笔记本五人分 晨光 A5 笔记本 10 本装，5 人各 2 本，人均 8 元；记笔记、写作业通用，近邻宝取。 晨光笔记本">
+        <img class="thumb" src="assets/images/products/074.jpg" alt="晨光笔记本五人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">晨光笔记本五人分<span class="tag">文具数码</span></h3>
+          <div class="price">8 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.53"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.53">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.54" data-bucket="文具数码" data-price="6" data-target="5" data-search="得力文件夹五人拼 得力 A4 文件夹 10 个装，5 人各 2 个，人均 6 元；整理复习资料用，南门快递柜取。 得力文件夹">
+        <img class="thumb" src="assets/images/products/075.jpg" alt="得力文件夹五人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">得力文件夹五人拼<span class="tag">文具数码</span></h3>
+          <div class="price">6 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.54"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.54">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.55" data-bucket="文具数码" data-price="9" data-target="4" data-search="订书机四人拼 得力订书机＋订书钉套装 4 份，4 人各 1 份，人均 9 元；期末装订论文用，近邻宝取。 得力订书机">
+        <img class="thumb" src="assets/images/products/076.jpg" alt="订书机四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">订书机四人拼<span class="tag">文具数码</span></h3>
+          <div class="price">9 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.55"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.55">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.56" data-bucket="文具数码" data-price="5" data-target="5" data-search="便利贴五人拼 便利贴便签纸 5 色装，5 人各 1 份，人均 5 元；划重点、记待办，南门快递柜取。 便利贴">
+        <img class="thumb" src="assets/images/products/077.jpg" alt="便利贴五人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">便利贴五人拼<span class="tag">文具数码</span></h3>
+          <div class="price">5 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.56"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.56">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.57" data-bucket="文具数码" data-price="8" data-target="4" data-search="记号笔套装四人分 记号笔套装（黑蓝红 6 支），4 人各 1 套，人均 8 元；考前划书、做标记，近邻宝取。 记号笔">
+        <img class="thumb" src="assets/images/products/078.jpg" alt="记号笔套装四人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">记号笔套装四人分<span class="tag">文具数码</span></h3>
+          <div class="price">8 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.57"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.57">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.58" data-bucket="文具数码" data-price="7" data-target="4" data-search="剪刀四人拼 得力办公剪刀 4 把装，4 人各 1 把，人均 7 元；宿舍剪包装、裁纸通用，南门快递柜取。 得力办公剪刀">
+        <img class="thumb" src="assets/images/products/079.jpg" alt="剪刀四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">剪刀四人拼<span class="tag">文具数码</span></h3>
+          <div class="price">7 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.58"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.58">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.59" data-bucket="文具数码" data-price="89" data-target="4" data-search="充电宝四人拼 20000mAh 充电宝 4 个装（拼单价更低），4 人各 1 个，人均 89 元；数码类当面验货，近邻宝取。 充电宝">
+        <img class="thumb" src="assets/images/products/080.jpg" alt="充电宝四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">充电宝四人拼<span class="tag">文具数码</span></h3>
+          <div class="price">89 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.59"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.59">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.60" data-bucket="文具数码" data-price="9" data-target="5" data-search="数据线五人拼 Type-C 快充数据线 5 条装，5 人各 1 条，人均 9 元；宿舍常备，坏了随时换，南门快递柜取。 数据线">
+        <img class="thumb" src="assets/images/products/081.jpg" alt="数据线五人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">数据线五人拼<span class="tag">文具数码</span></h3>
+          <div class="price">9 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.60"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.60">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.61" data-bucket="文具数码" data-price="35" data-target="4" data-search="U盘四人拼 64G USB3.0 U盘 4 个装，4 人各 1 个，人均 35 元；存课件、交作业，近邻宝取。 U盘">
+        <img class="thumb" src="assets/images/products/082.jpg" alt="U盘四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">U盘四人拼<span class="tag">文具数码</span></h3>
+          <div class="price">35 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.61"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.61">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.62" data-bucket="文具数码" data-price="29" data-target="4" data-search="无线鼠标四人拼 静音无线鼠标 4 个装，4 人各 1 个，人均 29 元；宿舍办公、图书馆用，南门快递柜取。 无线鼠标">
+        <img class="thumb" src="assets/images/products/083.jpg" alt="无线鼠标四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">无线鼠标四人拼<span class="tag">文具数码</span></h3>
+          <div class="price">29 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.62"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.62">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.63" data-bucket="文具数码" data-price="15" data-target="4" data-search="手机壳四人拼 硅胶防摔手机壳 4 个装（多机型），4 人各 1 个，人均 15 元；备注机型下单，近邻宝取。 手机壳">
+        <img class="thumb" src="assets/images/products/084.jpg" alt="手机壳四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">手机壳四人拼<span class="tag">文具数码</span></h3>
+          <div class="price">15 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.63"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.63">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.64" data-bucket="文具数码" data-price="6" data-target="5" data-search="钢化膜五人拼 手机钢化膜 5 张装（多机型），5 人各 1 张，人均 6 元；贴坏不心疼，南门快递柜取。 钢化膜">
+        <img class="thumb" src="assets/images/products/085.jpg" alt="钢化膜五人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">钢化膜五人拼<span class="tag">文具数码</span></h3>
+          <div class="price">6 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.64"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.64">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.65" data-bucket="零食" data-price="11" data-target="4" data-search="燕麦片四人拼 即食燕麦片 1kg 罐装，4 人分装各 250g，人均 11 元；开水冲开当早餐，不用锅，近邻宝取。 燕麦片">
+        <img class="thumb" src="assets/images/products/086.jpg" alt="燕麦片四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">燕麦片四人拼<span class="tag">零食</span></h3>
+          <div class="price">11 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.65"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.65">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.66" data-bucket="零食" data-price="8" data-target="5" data-search="黑芝麻糊五人拼 黑芝麻糊 30 小袋装，5 人各 6 袋，人均 8 元；开水冲泡，养发养胃，南门快递柜取。 黑芝麻糊">
+        <img class="thumb" src="assets/images/products/087.jpg" alt="黑芝麻糊五人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">黑芝麻糊五人拼<span class="tag">零食</span></h3>
+          <div class="price">8 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.66"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.66">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.67" data-bucket="零食" data-price="45" data-target="4" data-search="蛋白粉四人拼 乳清蛋白粉 1kg 桶装，4 人分装各 250g，人均 45 元；健身增肌用，近邻宝取，需自备分装袋。 乳清蛋白粉">
+        <img class="thumb" src="assets/images/products/088.jpg" alt="蛋白粉四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">蛋白粉四人拼<span class="tag">零食</span></h3>
+          <div class="price">45 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.67"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.67">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.68" data-bucket="零食" data-price="16" data-target="4" data-search="水果干四人拼 混合水果干 500g 装（芒果＋草莓＋菠萝），4 人分装，人均 16 元；开袋即食，宿舍囤着吃，南门快递柜取。 水果干">
+        <img class="thumb" src="assets/images/products/089.jpg" alt="水果干四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">水果干四人拼<span class="tag">零食</span></h3>
+          <div class="price">16 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.68"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.68">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.69" data-bucket="零食" data-price="12" data-target="5" data-search="全麦面包五人拼 全麦面包整箱（约 20 小袋），5 人各 4 袋，人均 12 元；当早餐，保质期短尽快吃，近邻宝取。 全麦面包">
+        <img class="thumb" src="assets/images/products/090.jpg" alt="全麦面包五人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">全麦面包五人拼<span class="tag">零食</span></h3>
+          <div class="price">12 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.69"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.69">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.70" data-bucket="零食" data-price="7" data-target="6" data-search="挂面六人拼 挂面 1kg×6 把整箱，6 人各 1 把，人均 7 元；开水房煮或宿舍开水泡，南门快递柜取。 挂面">
+        <img class="thumb" src="assets/images/products/091.jpg" alt="挂面六人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">挂面六人拼<span class="tag">零食</span></h3>
+          <div class="price">7 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.70"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.70">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.71" data-bucket="日用品" data-price="4" data-target="6" data-search="口罩整盒六人分 一次性医用口罩 100 只装，6 人分各约 16 只，人均 4 元；换季备着，独立包装卫生，近邻宝取。 口罩">
+        <img class="thumb" src="assets/images/products/092.jpg" alt="口罩整盒六人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">口罩整盒六人分<span class="tag">日用品</span></h3>
+          <div class="price">4 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.71"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.71">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.72" data-bucket="日用品" data-price="9" data-target="5" data-search="消毒湿巾五人拼 75% 酒精湿巾 80 抽×5 包，5 人各 1 包，人均 9 元；宿舍擦桌子、擦手机，南门快递柜取。 消毒湿巾">
+        <img class="thumb" src="assets/images/products/093.jpg" alt="消毒湿巾五人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">消毒湿巾五人拼<span class="tag">日用品</span></h3>
+          <div class="price">9 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.72"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.72">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.73" data-bucket="日用品" data-price="8" data-target="4" data-search="暖宝宝四人拼 暖宝宝贴 40 片装，4 人各 10 片，人均 8 元；天冷了备着，近邻宝取。 暖宝宝">
+        <img class="thumb" src="assets/images/products/094.jpg" alt="暖宝宝四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">暖宝宝四人拼<span class="tag">日用品</span></h3>
+          <div class="price">8 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.73"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.73">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.74" data-bucket="日用品" data-price="6" data-target="6" data-search="衣架六人拼 防滑衣架 30 个装，6 人各 5 个，人均 6 元；宿舍晾衣服用，南门快递柜取。 衣架">
+        <img class="thumb" src="assets/images/products/095.jpg" alt="衣架六人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">衣架六人拼<span class="tag">日用品</span></h3>
+          <div class="price">6 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.74"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.74">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.2.01" data-bucket="餐饮" data-price="" data-target="3" data-search="盒马果切凑起送三人拼 盒马果切 39 元起送，3 人各一份（西瓜＋凤梨＋青提），送到南门口快递架旁等；满 3 份即截，当日 17:00 前送达。 盒马果切">
+        <img class="thumb" src="assets/images/products/005.jpg" alt="盒马果切凑起送三人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">盒马果切凑起送三人拼<span class="tag">餐饮</span></h3>
+          <div class="price">价格面议</div>
+          <div class="meta"><span class="jcount" data-id="1.1.2.01"></span><br>截止：人满即截止<br>取货：南门口快递架旁</div>
+          <a class="detail-link" href="#/detail?id=1.1.2.01">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.1.05" data-bucket="餐饮" data-price="24" data-target="4" data-search="海底捞冒菜四人拼（外送） 海底捞外送冒菜套餐 4 人分（含米饭），人均 24 元，送到 30 楼楼下；宿舍不能用电，只有现成的冒菜，22:00 自取。 海底捞冒菜">
+        <img class="thumb" src="assets/images/products/006.jpg" alt="海底捞冒菜四人拼（外送）" loading="lazy">
+        <div class="info">
+          <h3 class="name">海底捞冒菜四人拼（外送）<span class="tag">餐饮</span></h3>
+          <div class="price">24 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.1.05"></span><br>截止：人满即截止<br>取货：30 楼楼下</div>
+          <a class="detail-link" href="#/detail?id=1.1.1.05">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.09" data-bucket="零食" data-price="12" data-target="3" data-search="达利园软面包三人分 1500g 整箱软面包，3 人各 10 小包，人均 12 元；保质期 3 个月，当早餐，到近邻宝取。 达利园软面包">
+        <img class="thumb" src="assets/images/products/015.jpg" alt="达利园软面包三人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">达利园软面包三人分<span class="tag">零食</span></h3>
+          <div class="price">12 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.09"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.09">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.1.01" data-bucket="餐饮" data-price="25.5" data-target="4" data-search="肯德基全家桶四人拼（外卖） 南门肯德基宅急送全家桶，4 人分，人均 25.5 元含配送费；外卖只能送到南门外卖取餐点，18:30 自取，18:00 截单。 肯德基全家桶">
+        <img class="thumb" src="assets/images/products/001.jpg" alt="肯德基全家桶四人拼（外卖）" loading="lazy">
+        <div class="info">
+          <h3 class="name">肯德基全家桶四人拼（外卖）<span class="tag">餐饮</span></h3>
+          <div class="price">25.5 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.1.01"></span><br>截止：18:00 截止<br>取货：南门外卖取餐点</div>
+          <a class="detail-link" href="#/detail?id=1.1.1.01">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.1.03" data-bucket="餐饮" data-price="" data-target="0" data-search="蜜雪冰城满 12 减 3 四杯拼（外卖） 满 12 减 3，凑 4 杯共 13 元，各点各的；送到东门外卖取餐点，21:00 截止，备注少冰。 蜜雪冰城">
+        <img class="thumb" src="assets/images/products/003.jpg" alt="蜜雪冰城满 12 减 3 四杯拼（外卖）" loading="lazy">
+        <div class="info">
+          <h3 class="name">蜜雪冰城满 12 减 3 四杯拼（外卖）<span class="tag">餐饮</span></h3>
+          <div class="price">价格面议</div>
+          <div class="meta"><span class="jcount" data-id="1.1.1.03"></span><br>截止：21:00 截止<br>取货：东门外卖取餐点</div>
+          <a class="detail-link" href="#/detail?id=1.1.1.03">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.1.04" data-bucket="餐饮" data-price="" data-target="0" data-search="瑞幸第二杯半价两人拼（外卖） 第二杯半价，两杯各 9.9 元，拼一人各一杯；送到二教楼下自取点，早课 8:00 前送到。 瑞幸">
+        <img class="thumb" src="assets/images/products/004.jpg" alt="瑞幸第二杯半价两人拼（外卖）" loading="lazy">
+        <div class="info">
+          <h3 class="name">瑞幸第二杯半价两人拼（外卖）<span class="tag">餐饮</span></h3>
+          <div class="price">价格面议</div>
+          <div class="meta"><span class="jcount" data-id="1.1.1.04"></span><br>截止：人满即截止<br>取货：二教楼下自取点</div>
+          <a class="detail-link" href="#/detail?id=1.1.1.04">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.1.02" data-bucket="餐饮" data-price="" data-target="0" data-search="麦当劳 1+1 随心配四份拼（外卖） 凑外卖起送价，点 4 份 1+1 随心配，各自选，配送费按份均摊；送到南门外卖取餐点，午间 12:00 截单。 麦当劳 1+1 随心配">
+        <img class="thumb" src="assets/images/products/002.jpg" alt="麦当劳 1+1 随心配四份拼（外卖）" loading="lazy">
+        <div class="info">
+          <h3 class="name">麦当劳 1+1 随心配四份拼（外卖）<span class="tag">餐饮</span></h3>
+          <div class="price">价格面议</div>
+          <div class="meta"><span class="jcount" data-id="1.1.1.02"></span><br>截止：12:00 截止<br>取货：南门外卖取餐点</div>
+          <a class="detail-link" href="#/detail?id=1.1.1.02">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.01" data-bucket="零食" data-price="18.5" data-target="6" data-search="山姆全脂牛奶六人拆箱 山姆德国进口全脂牛奶 200ml×24 盒，6 人各 4 盒，人均 18.5 元；京东下单走校内近邻宝，凭取件码自取，常温可放。 山姆全脂牛奶">
+        <img class="thumb" src="assets/images/products/007.jpg" alt="山姆全脂牛奶六人拆箱" loading="lazy">
+        <div class="info">
+          <h3 class="name">山姆全脂牛奶六人拆箱<span class="tag">零食</span></h3>
+          <div class="price">18.5 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.01"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.01">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.02" data-bucket="日用品" data-price="9.2" data-target="4" data-search="维达抽纸 24 包四人拼 维达超韧 3 层 100 抽×24 包整箱，4 人各 6 包，人均 9.2 元；到近邻宝自取，箱子大需自备袋子。 维达抽纸">
+        <img class="thumb" src="assets/images/products/008.jpg" alt="维达抽纸 24 包四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">维达抽纸 24 包四人拼<span class="tag">日用品</span></h3>
+          <div class="price">9.2 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.02"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.02">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.03" data-bucket="日用品" data-price="7.4" data-target="5" data-search="洁柔抽纸 24 包五人拼 洁柔 110 抽×24 大包整箱，5 人各 4—5 包，人均 7.4 元；到南门快递柜取，24 小时可拿。 洁柔抽纸">
+        <img class="thumb" src="assets/images/products/009.jpg" alt="洁柔抽纸 24 包五人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">洁柔抽纸 24 包五人拼<span class="tag">日用品</span></h3>
+          <div class="price">7.4 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.03"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.03">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.04" data-bucket="日用品" data-price="32" data-target="2" data-search="蓝月亮洗衣液 3kg 两人拼 3kg 瓶装第二瓶半价，2 人各一瓶，人均 32 元；宿舍楼下洗衣房用，到近邻宝取货，注明自提时间。 蓝月亮洗衣液">
+        <img class="thumb" src="assets/images/products/010.jpg" alt="蓝月亮洗衣液 3kg 两人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">蓝月亮洗衣液 3kg 两人拼<span class="tag">日用品</span></h3>
+          <div class="price">32 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.04"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.04">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.05" data-bucket="日用品" data-price="12.9" data-target="5" data-search="露丝洗衣凝珠四盒拆拼 160 颗 4 盒装，5 人各 1 盒（约 32 颗），人均 12.9 元；宿舍洗衣机按次投放，到近邻宝取。 露丝洗衣凝珠">
+        <img class="thumb" src="assets/images/products/011.jpg" alt="露丝洗衣凝珠四盒拆拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">露丝洗衣凝珠四盒拆拼<span class="tag">日用品</span></h3>
+          <div class="price">12.9 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.05"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.05">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.06" data-bucket="日用品" data-price="11.6" data-target="3" data-search="蔬果园洗衣凝珠三人拼 68 颗茉莉山茶香，3 人各 22 颗，人均 11.6 元；拼满即截，南门快递柜自取。 蔬果园洗衣凝珠">
+        <img class="thumb" src="assets/images/products/012.jpg" alt="蔬果园洗衣凝珠三人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">蔬果园洗衣凝珠三人拼<span class="tag">日用品</span></h3>
+          <div class="price">11.6 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.06"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.06">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.07" data-bucket="日用品" data-price="49" data-target="2" data-search="潘婷洗护套装两人拼 洗发 750g＋护发 750g 套装两套 8 折，2 人各一套，人均 49 元；到近邻宝取，太重需借小推车。 潘婷洗护套装">
+        <img class="thumb" src="assets/images/products/013.jpg" alt="潘婷洗护套装两人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">潘婷洗护套装两人拼<span class="tag">日用品</span></h3>
+          <div class="price">49 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.07"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.07">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.08" data-bucket="零食" data-price="22" data-target="4" data-search="安慕希酸奶两箱四人分 205g×12 盒整箱，2 箱共 24 盒，4 人各 6 盒，人均 22 元；常温存放不用冰箱，到 29 楼取货点分。 安慕希酸奶">
+        <img class="thumb" src="assets/images/products/014.jpg" alt="安慕希酸奶两箱四人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">安慕希酸奶两箱四人分<span class="tag">零食</span></h3>
+          <div class="price">22 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.08"></span><br>截止：人满即截止<br>取货：29 楼取货点</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.08">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.10" data-bucket="零食" data-price="4.8" data-target="5" data-search="豪士小小面包五人分 380g 整箱，5 人各 4 小包，人均 4.8 元；课间垫一口，南门快递柜自取。 豪士小小面包">
+        <img class="thumb" src="assets/images/products/016.jpg" alt="豪士小小面包五人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">豪士小小面包五人分<span class="tag">零食</span></h3>
+          <div class="price">4.8 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.10"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.10">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.11" data-bucket="零食" data-price="12" data-target="2" data-search="无穷盐焗鸡蛋两人拼 16 只装 486g，2 人各 8 只，人均 12 元；开袋即食，不用锅，泡面搭档。 无穷盐焗鸡蛋">
+        <img class="thumb" src="assets/images/products/017.jpg" alt="无穷盐焗鸡蛋两人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">无穷盐焗鸡蛋两人拼<span class="tag">零食</span></h3>
+          <div class="price">12 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.11"></span><br>截止：人满即截止<br>取货：校内自取点</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.11">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.12" data-bucket="零食" data-price="9" data-target="3" data-search="今麦郎卤蛋 20 枚三人分 20 枚整袋，3 人各 6—7 枚，人均 9 元；独立包装，到 36 楼取货点自取。 今麦郎卤蛋">
+        <img class="thumb" src="assets/images/products/018.jpg" alt="今麦郎卤蛋 20 枚三人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">今麦郎卤蛋 20 枚三人分<span class="tag">零食</span></h3>
+          <div class="price">9 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.12"></span><br>截止：人满即截止<br>取货：36 楼取货点</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.12">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.13" data-bucket="零食" data-price="15" data-target="6" data-search="莫小仙自热火锅整箱六人分 整箱 6 盒（麻辣牛肉 4＋微辣 2），6 人各 1 盒，人均 15 元；自热不用电，开水房也不用去，宿舍可吃。 莫小仙自热火锅">
+        <img class="thumb" src="assets/images/products/019.jpg" alt="莫小仙自热火锅整箱六人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">莫小仙自热火锅整箱六人分<span class="tag">零食</span></h3>
+          <div class="price">15 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.13"></span><br>截止：人满即截止<br>取货：校内自取点</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.13">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.14" data-bucket="零食" data-price="22" data-target="4" data-search="海底捞自热火锅四人拼 海底捞麻辣嫩牛自煮火锅 435g，4 人拼单减运费，人均 22 元；拆箱后按盒分，到近邻宝自取。 海底捞自热火锅">
+        <img class="thumb" src="assets/images/products/020.jpg" alt="海底捞自热火锅四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">海底捞自热火锅四人拼<span class="tag">零食</span></h3>
+          <div class="price">22 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.14"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.14">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.15" data-bucket="零食" data-price="13" data-target="4" data-search="康师傅红烧牛肉面四人分 24 袋整箱（红烧 8＋香辣 8＋酸菜 8），4 人各 6 袋，人均 13 元；开水房打水泡，宿舍无需电器。 康师傅红烧牛肉面">
+        <img class="thumb" src="assets/images/products/021.jpg" alt="康师傅红烧牛肉面四人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">康师傅红烧牛肉面四人分<span class="tag">零食</span></h3>
+          <div class="price">13 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.15"></span><br>截止：人满即截止<br>取货：校内自取点</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.15">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.16" data-bucket="零食" data-price="11" data-target="4" data-search="今麦郎大今野拉面四人拼 24 袋整箱，4 人各 6 袋，人均 11 元；面饼大，一袋够一顿，南门快递柜自取。 今麦郎大今野拉面">
+        <img class="thumb" src="assets/images/products/022.jpg" alt="今麦郎大今野拉面四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">今麦郎大今野拉面四人拼<span class="tag">零食</span></h3>
+          <div class="price">11 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.16"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.16">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.17" data-bucket="文具数码" data-price="21" data-target="4" data-search="晨鸣 A4 纸整箱四人分 70g 500 张×5 包整箱，4 人各 1—2 包，人均 21 元；期末打印用，到近邻宝取。 晨鸣 A4 纸">
+        <img class="thumb" src="assets/images/products/023.jpg" alt="晨鸣 A4 纸整箱四人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">晨鸣 A4 纸整箱四人分<span class="tag">文具数码</span></h3>
+          <div class="price">21 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.17"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.17">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.18" data-bucket="文具数码" data-price="15" data-target="5" data-search="齐心 A4 纸五人拼 70g 500 张×4 包，5 人各 1 包少一点，人均 15 元；打印店自取或到 32 楼取货点。 齐心 A4 纸">
+        <img class="thumb" src="assets/images/products/024.jpg" alt="齐心 A4 纸五人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">齐心 A4 纸五人拼<span class="tag">文具数码</span></h3>
+          <div class="price">15 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.18"></span><br>截止：人满即截止<br>取货：打印店；32 楼取货点</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.18">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.19" data-bucket="文具数码" data-price="89" data-target="2" data-search="倍思蓝牙耳机两副拼 倍思 W04 半入耳，满 2 件 8 折，2 人各一副，人均 89 元；到近邻宝取，拆箱验货后再签收。 倍思蓝牙耳机">
+        <img class="thumb" src="assets/images/products/025.jpg" alt="倍思蓝牙耳机两副拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">倍思蓝牙耳机两副拼<span class="tag">文具数码</span></h3>
+          <div class="price">89 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.19"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.19">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.20" data-bucket="文具数码" data-price="129" data-target="0" data-search="红米 Buds 7S 两副拼 两款颜色各一，拼 1 人，人均 129 元；数码类需当面验货，南门快递柜自取。 红米 Buds 7S">
+        <img class="thumb" src="assets/images/products/026.jpg" alt="红米 Buds 7S 两副拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">红米 Buds 7S 两副拼<span class="tag">文具数码</span></h3>
+          <div class="price">129 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.20"></span><br>截止：人满即截止<br>取货：南门快递柜</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.20">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.21" data-bucket="日用品" data-price="16" data-target="4" data-search="维达湿巾整箱四人分 80 片×12 包整箱，4 人各 3 包，人均 16 元；军训、体测擦汗用，到近邻宝取。 维达湿巾">
+        <img class="thumb" src="assets/images/products/027.jpg" alt="维达湿巾整箱四人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">维达湿巾整箱四人分<span class="tag">日用品</span></h3>
+          <div class="price">16 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.21"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.21">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.22" data-bucket="零食" data-price="32" data-target="3" data-search="金米兰挂耳咖啡三人分 10 包×2 袋共 20 包，3 人各 6—7 包，人均 32 元；开水冲，不用电器，早八必备。 金米兰挂耳咖啡">
+        <img class="thumb" src="assets/images/products/028.jpg" alt="金米兰挂耳咖啡三人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">金米兰挂耳咖啡三人分<span class="tag">零食</span></h3>
+          <div class="price">32 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.22"></span><br>截止：人满即截止<br>取货：校内自取点</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.22">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.23" data-bucket="零食" data-price="25" data-target="5" data-search="山姆每日坚果五人分 900g/30 小包，5 人各 6 包，人均 25 元；独立小包，上课带着吃，到近邻宝取。 山姆每日坚果">
+        <img class="thumb" src="assets/images/products/029.jpg" alt="山姆每日坚果五人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">山姆每日坚果五人分<span class="tag">零食</span></h3>
+          <div class="price">25 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.23"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.23">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.24" data-bucket="零食" data-price="13" data-target="3" data-search="十里螺香螺蛳粉三人拼 3 袋装清香型，3 人各 1 袋，人均 13 元；水煮型需开水房打水泡，宿舍开窗吃。 十里螺香螺蛳粉">
+        <img class="thumb" src="assets/images/products/030.jpg" alt="十里螺香螺蛳粉三人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">十里螺香螺蛳粉三人拼<span class="tag">零食</span></h3>
+          <div class="price">13 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.24"></span><br>截止：人满即截止<br>取货：校内自取点</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.24">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.25" data-bucket="文具数码" data-price="11" data-target="5" data-search="斑马中性笔整盒五人分 jj15 0.5mm 黑色 20 支套装，5 人各 4 支，人均 11 元；考试刷题用，到近邻宝取。 斑马中性笔">
+        <img class="thumb" src="assets/images/products/031.jpg" alt="斑马中性笔整盒五人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">斑马中性笔整盒五人分<span class="tag">文具数码</span></h3>
+          <div class="price">11 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.25"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.25">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.26" data-bucket="零食" data-price="24" data-target="5" data-search="蒙牛随变冰淇淋五人分 40 支整箱，5 人各 8 支，人均 24 元；需冷链，约在南门快递柜旁当面分，自备冰袋。 蒙牛随变冰淇淋">
+        <img class="thumb" src="assets/images/products/032.jpg" alt="蒙牛随变冰淇淋五人分" loading="lazy">
+        <div class="info">
+          <h3 class="name">蒙牛随变冰淇淋五人分<span class="tag">零食</span></h3>
+          <div class="price">24 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.26"></span><br>截止：人满即截止<br>取货：南门快递柜旁</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.26">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.27" data-bucket="零食" data-price="22" data-target="4" data-search="伊利巧乐兹四人拼 30 支装 2150g，4 人各 7—8 支，人均 22 元；冷链送达后 30 分钟内分完，南门快递柜旁。 伊利巧乐兹">
+        <img class="thumb" src="assets/images/products/033.jpg" alt="伊利巧乐兹四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">伊利巧乐兹四人拼<span class="tag">零食</span></h3>
+          <div class="price">22 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.27"></span><br>截止：人满即截止<br>取货：南门快递柜旁</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.27">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.28" data-bucket="零食" data-price="9" data-target="4" data-search="农夫山泉 550ml 四人拼 24 瓶整箱，4 人各 6 瓶，人均 9 元；宿舍喝水用，到近邻宝取，箱子重建议两人搬。 农夫山泉 550ml">
+        <img class="thumb" src="assets/images/products/034.jpg" alt="农夫山泉 550ml 四人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">农夫山泉 550ml 四人拼<span class="tag">零食</span></h3>
+          <div class="price">9 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.28"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.28">查看详情 →</a>
+        </div>
+      </article>
+      <article class="pindan-card" data-id="1.1.3.29" data-bucket="日用品" data-price="199" data-target="2" data-search="usmile 电动牙刷两人拼 Y30 Pro 两支套盒减价，2 人各一支，人均 199 元；宿舍充电可用，到近邻宝取并当面验货。 usmile 电动牙刷">
+        <img class="thumb" src="assets/images/products/035.jpg" alt="usmile 电动牙刷两人拼" loading="lazy">
+        <div class="info">
+          <h3 class="name">usmile 电动牙刷两人拼<span class="tag">日用品</span></h3>
+          <div class="price">199 元 / 份</div>
+          <div class="meta"><span class="jcount" data-id="1.1.3.29"></span><br>截止：人满即截止<br>取货：近邻宝</div>
+          <a class="detail-link" href="#/detail?id=1.1.3.29">查看详情 →</a>
+        </div>
+      </article>
+      <!--LOCAL-->
+
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ========== 拼单详情 ========== -->
+  <section class="view" id="v-detail">
+    <nav class="breadcrumb" aria-label="面包屑"><a href="#/home" data-tip="回到平台首页：看介绍、四大分类入口和三步拼单说明">首页</a><span class="bc-sep">/</span><a href="#/plaza" data-tip="回到拼单广场：可按分类、楼栋、状态重新筛一单">拼单广场</a><span class="bc-sep">/</span><span class="bc-here" data-tip="你正处在拼单详情：看单价、人数进度、取货点和参与要求">拼单详情</span></nav>
+    <div id="detailBox"></div>
+  </section>
+
+  <!-- ========== 发布拼单 ========== -->
+  <section class="view" id="v-create">
+    <h1 class="page-title">发布拼单</h1>
+    <nav class="breadcrumb" aria-label="面包屑"><a href="#/home" data-tip="回到平台首页：看介绍、四大分类入口和三步拼单说明">首页</a><span class="bc-sep">/</span><span class="bc-here" data-tip="你正处在发布拼单：填商品、成团人数和取货安排，发布后进我的拼单">发布拼单</span></nav>
+    <p style="color:var(--muted);margin:0 0 20px">请填写商品、成团条件与取货安排。带 <span style="color:#C0392B">*</span> 的项目为必填项。</p>
+
+    <form id="createForm">
+      <section class="form-section">
+        <h3>商品信息</h3>
+        <div class="form-grid">
+          <div class="field"><label>商品名称 <span class="req">*</span></label><input name="name" placeholder="请输入商品名称" required></div>
+          <div class="field"><label>商品类别 <span class="req">*</span></label>
+            <select name="bucket" required><option value="餐饮">餐饮</option><option value="零食">零食</option><option value="日用品">日用品</option><option value="文具数码">文具数码</option></select>
+          </div>
+          <div class="field"><label>拼单价格 <span class="req">*</span></label><input name="price" type="number" step="0.1" min="0" placeholder="每份额（元）" required></div>
+          <div class="field"><label>商品图片</label><input name="image" placeholder="图片链接（可选）"></div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>拼单设置</h3>
+        <div class="form-grid">
+          <div class="field"><label>成团人数 <span class="req">*</span></label><input name="target" type="number" min="2" placeholder="请输入目标人数" required></div>
+          <div class="field"><label>截止时间</label><input name="deadline" placeholder="选择日期时间 / 人满即截止" value="人满即截止"></div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>取货信息</h3>
+        <div class="form-grid">
+          <div class="field"><label>取货地点 <span class="req">*</span></label><input name="place" placeholder="如：近邻宝 / 30楼楼下" required></div>
+          <div class="field"><label>取货说明</label><input name="pickNote" placeholder="请输入取货安排（可选）"></div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>补充说明</h3>
+        <div class="field full"><textarea name="desc" placeholder="填写参与要求、商品规格或注意事项。"></textarea></div>
+      </section>
+
+      <p class="form-note">发布即表示已阅读平台规则。</p>
+      <div class="form-actions">
+        <a class="btn ghost" href="#/plaza">取消</a>
+        <button class="btn" type="submit">确认发布</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ========== 我的 ========== -->
+  <section class="view" id="v-mine">
+    <h1 class="page-title">我的</h1>
+    <nav class="breadcrumb" aria-label="面包屑"><a href="#/home" data-tip="回到平台首页：看介绍、四大分类入口和三步拼单说明">首页</a><span class="bc-sep">/</span><span class="bc-here" data-tip="你正处在我的：账户概览、信用分和拼单管理入口">我的</span></nav>
+
+    <section class="account-card">
+      <div class="avatar" id="avatar">同</div>
+      <div>
+        <div style="font-size:18px;font-weight:700" id="nickname">同学</div>
+        <div style="font-size:13px;color:var(--muted)" id="dept">北大在校学生</div>
+      </div>
+      <div class="account-stats">
+        <div class="stat"><b id="creditScore">92</b><span>信用分</span></div>
+        <div class="stat"><b id="ongoingCount">0</b><span>进行中的拼单</span></div>
+        <div class="stat"><b>0</b><span>待评价</span></div>
+      </div>
+    </section>
+
+    <div class="entry-grid">
+      <a class="entry" href="#/profile"><h4>个人资料设置</h4><p>基本信息、楼层、联系方式与隐私设置</p></a>
+      <a class="entry" href="#/credit"><h4>信用评价</h4><p>查看收到的评价与待评价记录</p></a>
+      <a class="entry" href="#/orders"><h4>个人拼单管理</h4><p>我发起的、我参与的与成团通知</p></a>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h3 class="section-title">待办提醒</h3>
+        <p style="color:var(--muted);margin:0">· 待取件：暂无</p>
+        <p style="color:var(--muted);margin:6px 0 0">· 待评价：暂无</p>
+        <p style="color:var(--muted);margin:6px 0 0">· 待确认收款：暂无</p>
+      </section>
+      <section class="card">
+        <h3 class="section-title">最近动态</h3>
+        <div id="recent"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ========== 个人资料 ========== -->
+  <section class="view" id="v-profile">
+    <h1 class="page-title">个人资料设置</h1>
+    <nav class="breadcrumb" aria-label="面包屑"><a href="#/home" data-tip="回到平台首页：看介绍、四大分类入口和三步拼单说明">首页</a><span class="bc-sep">/</span><a href="#/mine" data-tip="回到我的：账户概览、信用分和拼单管理入口">我的</a><span class="bc-sep">/</span><span class="bc-here" data-tip="你正处在个人资料设置：昵称、院系、楼栋楼层都在这里改，楼层用于广场本楼筛选">个人资料设置</span></nav>
+
+    <form id="profileForm">
+      <section class="form-section">
+        <h3>头像与昵称</h3>
+        <div class="form-grid">
+          <div class="field"><label>昵称</label><input name="nickname" placeholder="请输入昵称" value="同学"></div>
+          <div class="field"><label>头像</label><input value="更换头像（占位）" disabled style="background:#F3F4F6"></div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>基本信息</h3>
+        <div class="form-grid">
+          <div class="field"><label>姓名</label><input name="realname" placeholder="请输入姓名"></div>
+          <div class="field"><label>院系</label><input name="dept" placeholder="请输入院系"></div>
+          <div class="field"><label>年级</label><input name="grade" placeholder="请输入年级"></div>
+          <div class="field"><label>学号（只读）</label><input name="sidShow" value="25000000" disabled style="background:#F3F4F6"></div>
+          <div class="field"><label>楼栋</label><input name="building" placeholder="如：29 楼"></div>
+          <div class="field"><label>楼层</label><input name="floor" placeholder="如：30楼" maxlength="6"><span class="hint">填 1—30 楼（写成“30楼”即可），拼单广场选“本楼”时按这里筛选。</span></div>
+          <div class="field full"><label>个人简介</label><textarea name="bio" placeholder="简单介绍一下自己"></textarea></div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>联系方式与可见性</h3>
+        <div class="form-grid">
+          <div class="field"><label>手机</label><input name="phone" placeholder="手机号码"></div>
+          <div class="field"><label>微信</label><input name="wechat" placeholder="微信号"></div>
+          <div class="field"><label>常用取货点</label><input name="pickup" placeholder="如：近邻宝"></div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>隐私设置</h3>
+        <div class="form-grid">
+          <div class="field"><label><input type="checkbox" name="showPindan" checked style="width:auto;height:auto"> 谁能看到我的拼单</label></div>
+          <div class="field"><label><input type="checkbox" name="notify" checked style="width:auto;height:auto"> 接收成团通知</label></div>
+          <div class="field"><label><input type="checkbox" name="showCredit" checked style="width:auto;height:auto"> 公开我的评价</label></div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <a class="btn ghost" href="#/mine">取消</a>
+        <button class="btn ghost" type="button" id="draftBtn">保存草稿</button>
+        <button class="btn" type="submit">保存</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ========== 我的拼单 ========== -->
+  <section class="view" id="v-orders">
+    <h1 class="page-title">个人拼单管理</h1>
+    <nav class="breadcrumb" aria-label="面包屑"><a href="#/home" data-tip="回到平台首页：看介绍、四大分类入口和三步拼单说明">首页</a><span class="bc-sep">/</span><a href="#/mine" data-tip="回到我的：账户概览、信用分和拼单管理入口">我的</a><span class="bc-sep">/</span><span class="bc-here" data-tip="你正处在个人拼单管理：看我发起的、我参与的和成团通知">个人拼单管理</span></nav>
+
+    <div class="tabs" id="orderTabs">
+      <div class="tab active" data-tab="created">我发起的</div>
+      <div class="tab" data-tab="joined">我参与的</div>
+      <div class="tab" data-tab="notice">成团通知</div>
+    </div>
+    <div id="orderList"></div>
+  </section>
+
+  <!-- ========== 信用评价 ========== -->
+  <section class="view" id="v-credit">
+    <h1 class="page-title">信用评价</h1>
+    <nav class="breadcrumb" aria-label="面包屑"><a href="#/home" data-tip="回到平台首页：看介绍、四大分类入口和三步拼单说明">首页</a><span class="bc-sep">/</span><a href="#/mine" data-tip="回到我的：账户概览、信用分和拼单管理入口">我的</a><span class="bc-sep">/</span><span class="bc-here" data-tip="你正处在信用评价：看收到的评价、我发出的评价和待评价记录">信用评价</span></nav>
+
+    <section class="account-card">
+      <div class="avatar">92</div>
+      <div>
+        <div style="font-size:18px;font-weight:700">信用分 92</div>
+        <div style="font-size:13px;color:var(--muted)">累计评价 12 条 · 好评率 96%</div>
+      </div>
+      <div class="account-stats">
+        <div class="stat"><b>12</b><span>累计评价</span></div>
+        <div class="stat"><b>96%</b><span>好评率</span></div>
+        <div class="stat"><b>+2</b><span>近三十天</span></div>
+      </div>
+    </section>
+
+    <div class="tabs" id="creditTabs">
+      <div class="tab active" data-tab="all">全部</div>
+      <div class="tab" data-tab="received">收到的</div>
+      <div class="tab" data-tab="sent">我发出的</div>
+    </div>
+
+    <div id="creditList"></div>
+  </section>
+
+  <!-- ========== 规则与帮助 ========== -->
+  <section class="view" id="v-help">
+    <h1 class="page-title">规则与帮助</h1>
+    <nav class="breadcrumb" aria-label="面包屑"><a href="#/home" data-tip="回到平台首页：看介绍、四大分类入口和三步拼单说明">首页</a><span class="bc-sep">/</span><span class="bc-here" data-tip="你正处在规则与帮助：平台规则、帮助指引和常见问题都在这">规则与帮助</span></nav>
+
+    <div class="grid-2">
+      <a class="help-entry" href="#/rules">
+        <h3 class="section-title" style="margin-bottom:12px">平台规则</h3>
+        <p style="color:var(--muted);margin:0 0 8px">4.1 平台规则 · 最近更新 2026-11-01</p>
+        <p style="color:var(--muted);font-size:13px;margin:0">用户协议 / 外卖代收与配送免责说明 / 隐私政策 / 成团取消与退款规则 / 信用分与违规处罚规则</p>
+      </a>
+      <a class="help-entry" href="#/guide">
+        <h3 class="section-title" style="margin-bottom:12px">帮助指引</h3>
+        <p style="color:var(--muted);margin:0 0 8px">4.2 帮助指引 · 共五篇</p>
+        <p style="color:var(--muted);font-size:13px;margin:0">收款与退款 / 拼单发布规范 / 新手指引与常见问题 / 取货与分发 / 安全须知与纠纷处理</p>
+      </a>
+    </div>
+
+    <section class="card">
+      <h3 class="section-title">常见问题速查</h3>
+      <div class="faq-item"><div class="faq-q">1. 拼单人满了怎么取货？</div><div class="faq-a">发起人会在成团后于拼单详情页更新取货安排，报名后可在“我的—个人拼单管理”查看成团通知。</div></div>
+      <div class="faq-item"><div class="faq-q">2. 人没满可以取消吗？</div><div class="faq-a">可以。在“我的—个人拼单管理”对招募中的拼单点击取消，具体退款约定由参与双方自行协商。</div></div>
+      <div class="faq-item"><div class="faq-q">3. 外卖为什么只能送到取餐点？</div><div class="faq-a">受校园管理限制，外卖不能进入校园或楼栋，平台统一使用“外卖取餐点”作为取货地点。</div></div>
+      <div class="faq-item"><div class="faq-q">4. 信用分是怎么计算的？</div><div class="faq-a">完成拼单、按时取货、获得好评会加分；违规或无故取消会扣分。详见平台规则 4.1.05。</div></div>
+    </section>
+
+    <section class="card">
+      <h3 class="section-title">联系与反馈</h3>
+      <p style="color:var(--muted);margin:0">客服入口：<a href="mailto:support@qmzy.example">support@qmzy.example</a>　|　问题反馈：可在帮助指引页提交。</p>
+    </section>
+  </section>
+
+  <!-- ========== 平台规则 ========== -->
+  <section class="view" id="v-rules">
+    <h1 class="page-title">平台规则</h1>
+    <nav class="breadcrumb" aria-label="面包屑"><a href="#/home" data-tip="回到平台首页：看介绍、四大分类入口和三步拼单说明">首页</a><span class="bc-sep">/</span><a href="#/help" data-tip="回到规则与帮助：平台规则、帮助指引和常见问题都在这">规则与帮助</a><span class="bc-sep">/</span><span class="bc-here" data-tip="你正处在平台规则：五条规则正文和版本信息">平台规则</span></nav>
+
+    <div class="doc-layout">
+      <aside class="doc-sidebar">
+        <h3>规则目录</h3>
+        <a data-jump="r-0101" class="active">4.1.01 用户协议</a>
+        <a data-jump="r-0102">4.1.02 外卖代收与配送免责说明</a>
+        <a data-jump="r-0103" id="privacy">4.1.03 隐私政策</a>
+        <a data-jump="r-0104">4.1.04 成团取消与退款规则</a>
+        <a data-jump="r-0105">4.1.05 信用分与违规处罚规则</a>
+      </aside>
+
+      <section class="doc-content">
+        <h2>平台规则</h2>
+        <p style="color:var(--muted2)">本平台仅提供校园拼单信息撮合服务，不直接介入交易资金。</p>
+
+        <h3 id="r-0101">4.1.01 用户协议</h3>
+        <p>第一条　本平台面向北大在校学生开放。用户注册即视为已阅读并同意本协议。</p>
+        <p>第二条　用户应如实填写商品信息、成团人数、截止时间与取货地点，不得发布虚假或违规信息。</p>
+        <p>第三条　平台为信息撮合渠道，拼单双方自行约定付款与交付，平台不承担交易资金责任。</p>
+
+        <h3 id="r-0102">4.1.02 外卖代收与配送免责说明</h3>
+        <p>第一条　受校园管理限制，外卖不能进入校园或楼栋。涉及外卖的拼单，取货地点统一为“外卖取餐点”。</p>
+        <p>第二条　发起人应按约定时间到取餐点领取并分发，参与者应按通知及时取货。</p>
+        <p>第三条　因商家配送延迟、天气等原因造成的延误，平台不承担责任，由拼单双方友好协商。</p>
+
+        <h3 id="r-0103">4.1.03 隐私政策</h3>
+        <p>第一条　平台收集的资料仅用于拼单信息展示、信用评价与联系通知。</p>
+        <p>第二条　用户可在个人资料设置中调整联系方式与评价的可见范围。</p>
+        <p>第三条　平台不会向第三方出售用户的个人信息。</p>
+
+        <h3 id="r-0104">4.1.04 成团取消与退款规则</h3>
+        <p>第一条　达到目标人数即成团；截止时间前未成团的拼单自动失效。</p>
+        <p>第二条　发起人在招募中可取消拼单，取消后应及时通知已参与的成员。</p>
+        <p>第三条　退款由参与双方按原付款渠道自行处理，平台不代收代付。</p>
+
+        <h3 id="r-0105">4.1.05 信用分与违规处罚规则</h3>
+        <p>第一条　按时取货、完成履约、获得好评可提升信用分。</p>
+        <p>第二条　无故取消、虚假发布、恶意差评将扣除信用分。</p>
+        <p>第三条　信用分过低的账号将被限制发布拼单。详细流程见帮助指引“安全须知与纠纷处理”。</p>
+
+        <div class="version">生效日期：2026-09-01　|　最近更新：2026-11-01　|　相关条款与反馈：<a href="#/guide">前往帮助指引</a></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ========== 帮助指引 ========== -->
+  <section class="view" id="v-guide">
+    <h1 class="page-title">帮助指引</h1>
+    <nav class="breadcrumb" aria-label="面包屑"><a href="#/home" data-tip="回到平台首页：看介绍、四大分类入口和三步拼单说明">首页</a><span class="bc-sep">/</span><a href="#/help" data-tip="回到规则与帮助：平台规则、帮助指引和常见问题都在这">规则与帮助</a><span class="bc-sep">/</span><span class="bc-here" data-tip="你正处在帮助指引：搜索、发布、参与、取货五篇指引">帮助指引</span></nav>
+
+    <div class="searchbar">
+      <input type="text" id="guideSearch" placeholder="按关键词搜索指引与常见问题">
+      <button class="btn" id="guideSearchBtn">搜索</button>
+    </div>
+
+    <div class="doc-layout">
+      <aside class="doc-sidebar">
+        <h3>指引目录</h3>
+        <a data-jump="g-1" class="active">4.2.1 收款与退款</a>
+        <a data-jump="g-2">4.2.2 拼单发布规范</a>
+        <a data-jump="g-3">4.2.3 新手指引与常见问题</a>
+        <a data-jump="g-4">4.2.4 取货点与分发</a>
+        <a data-jump="g-5">4.2.5 安全须知与纠纷处理</a>
+      </aside>
+
+      <section class="doc-content" id="docContent">
+        <h2>帮助指引</h2>
+        <p style="color:var(--muted2)">目标：三步之内找到答案。</p>
+
+        <h3 id="g-1">4.2.1 收款与退款</h3>
+        <p>1. 发起人在发布拼单时说明付款方式；参与者报名后按约定付款。</p>
+        <p>2. 拼单取消或未成团时，由发起人按原渠道退还，平台不代收代付。</p>
+
+        <h3 id="g-2">4.2.2 拼单发布规范</h3>
+        <p>1. 填写商品名称、类别、每份价格、成团人数、截止时间与取货地点。</p>
+        <p>2. 截止时间可选具体时间或“人满即截止”；取货地点为必填项。</p>
+        <p>3. 发布前请阅读平台规则，不使用虚假或违规商品信息。</p>
+
+        <h3 id="g-3">4.2.3 新手指引与常见问题</h3>
+        <p>1. 想参加：首页点击“寻找拼单” → 拼单广场筛选 → 查看详情 → 参与拼单 → 在“我的”跟进进度。</p>
+        <p>2. 想发起：首页点击“发布拼单” → 填写表单 → 确认发布 → 在“我的拼单”追踪名单。</p>
+
+        <h3 id="g-4">4.2.4 取货点与分发</h3>
+        <p>1. 常见取货点包括南门外卖取餐点、近邻宝、南门快递柜与各楼栋取货点。</p>
+        <p>2. 发起人到货后应在详情页与成团通知中更新取货安排，参与者按通知取货。</p>
+
+        <h3 id="g-5">4.2.5 安全须知与纠纷处理</h3>
+        <p>1. 数码类商品建议当面验货后再签收；大件商品请自备袋子或小推车。</p>
+        <p>2. 发生纠纷时先由双方协商，协商不成可通过“联系与反馈”提交问题，平台协助调解。</p>
+
+        <h3>常见问题</h3>
+        <div class="faq-item"><div class="faq-q">如何修改我发布的拼单？</div><div class="faq-a">在“我的—个人拼单管理—我发起的”中找到对应拼单进行操作。</div></div>
+        <div class="faq-item"><div class="faq-q">取货地点可以改吗？</div><div class="faq-a">发布后取货地点以详情页为准，如需变更请由发起人通知所有参与者。</div></div>
+        <div class="faq-item"><div class="faq-q">信用分多久更新一次？</div><div class="faq-a">评价完成后即时更新，近三十天变化可在信用评价页查看。</div></div>
+
+        <p style="margin-top:24px">联系入口：<a href="mailto:support@qmzy.example">联系客服</a>　|　<a href="#/help">提交问题反馈</a></p>
+      </section>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div>齐民要术校园拼单平台　|　平台仅提供拼单信息撮合服务，不直接处理交易支付。</div>
+  <div class="links"><a href="#/rules">平台规则</a><a href="#/guide">帮助指引</a><a href="#/rules">隐私政策</a></div>
+</footer>
+
+<nav class="mobile-tabbar" id="tabbar">
+  <a href="#/home" data-nav="home">首页</a>
+  <a href="#/plaza" data-nav="plaza">拼单广场</a>
+  <a href="#/create" data-nav="create">发布拼单</a>
+  <a href="#/mine" data-nav="mine">我的</a>
+  <a href="#/help" data-nav="help">规则与帮助</a>
+</nav>
+
+<script>
+var QMZY_ITEMS = {"1.1.3.30":{"name":"乐事薯片分享装五人拼","bucket":"零食","goods":"食品饮料","brand":"乐事薯片","price":"9.9","target":"5","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"乐事分享装薯片（原味＋红烩＋烧烤）70g×3 包为一组，5 人各一组，人均 9.9 元；到近邻宝自取，追剧解馋用。","img":"assets/images/products/051.jpg"},"1.1.3.31":{"name":"奥利奥饼干整箱六人分","bucket":"零食","goods":"食品饮料","brand":"奥利奥饼干","price":"15","target":"6","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"奥利奥原味夹心饼干整箱（约 40 小包），6 人各 6—7 包，人均 15 元；常温保存不用冰箱，南门快递柜自取。","img":"assets/images/products/052.jpg"},"1.1.3.32":{"name":"德芙巧克力分享装四人拼","bucket":"零食","goods":"食品饮料","brand":"德芙巧克力","price":"18","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"德芙丝滑牛奶巧克力分享装（约 24 块），4 人各 6 块，人均 18 元；常温存放，天冷不容易化，近邻宝自取。","img":"assets/images/products/053.jpg"},"1.1.3.33":{"name":"卫龙辣条大礼包四人拼","bucket":"零食","goods":"食品饮料","brand":"卫龙辣条","price":"16","target":"4","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"卫龙辣条大礼包（魔芋爽＋亲嘴烧＋大面筋），4 人各一份，人均 16 元；开袋即食，宿舍追剧加餐，南门快递柜取。","img":"assets/images/products/054.jpg"},"1.1.3.34":{"name":"三只松鼠肉脯四人拼","bucket":"零食","goods":"食品饮料","brand":"三只松鼠肉脯","price":"22","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"三只松鼠猪肉脯整袋（约 300g），4 人各 1 袋，人均 22 元；独立小包装好分，近邻宝自取。","img":"assets/images/products/055.jpg"},"1.1.3.35":{"name":"旺旺雪饼整箱五人分","bucket":"零食","goods":"食品饮料","brand":"旺旺雪饼","price":"13","target":"5","place":"32 楼大厅取货点","deadline":"人满即截止","deadlineTime":"","desc":"旺旺雪饼大礼包整箱，5 人各一包，人均 13 元；酥脆不占地方，课间垫一口，32 楼大厅取货点。","img":"assets/images/products/056.jpg"},"1.1.3.36":{"name":"喜之郎果冻整箱六人分","bucket":"零食","goods":"食品饮料","brand":"喜之郎果冻","price":"9","target":"6","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"喜之郎什锦果冻整箱（约 30 个），6 人各 5 个，人均 9 元；独立包装好分，常温不用冰箱，南门快递柜取。","img":"assets/images/products/057.jpg"},"1.1.3.37":{"name":"可口可乐整箱六人分","bucket":"零食","goods":"食品饮料","brand":"可口可乐","price":"8.5","target":"6","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"可口可乐 330ml×24 罐整箱，6 人各 4 罐，人均 8.5 元；宿舍聚餐用，箱子重建议两人搬，近邻宝自取。","img":"assets/images/products/058.jpg"},"1.1.3.38":{"name":"雪碧整箱六人分","bucket":"零食","goods":"食品饮料","brand":"雪碧","price":"8.5","target":"6","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"雪碧 330ml×24 罐整箱，6 人各 4 罐，人均 8.5 元；和可乐错开拼，冰镇更爽，南门快递柜取。","img":"assets/images/products/059.jpg"},"1.1.3.39":{"name":"元气森林气泡水六人拼","bucket":"零食","goods":"食品饮料","brand":"元气森林气泡水","price":"10","target":"6","place":"校内自取点","deadline":"人满即截止","deadlineTime":"","desc":"元气森林白桃味气泡水 480ml×15 瓶整箱，6 人各 2—3 瓶，人均 10 元；0 糖 0 卡，健身党友好","img":"assets/images/products/060.jpg"},"1.1.3.40":{"name":"农夫果园果汁四人拼","bucket":"零食","goods":"食品饮料","brand":"农夫果园果汁","price":"11","target":"4","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"农夫果园混合果蔬汁 500ml×15 瓶整箱，4 人各 3—4 瓶，人均 11 元；补维 C 用，南门快递柜自取。","img":"assets/images/products/061.jpg"},"1.1.3.41":{"name":"椰树椰奶六人拆箱","bucket":"零食","goods":"食品饮料","brand":"椰树椰奶","price":"13","target":"6","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"椰树牌椰汁 245ml×24 盒整箱，6 人各 4 盒，人均 13 元；常温可存，早餐饮品，近邻宝取。","img":"assets/images/products/062.jpg"},"1.1.3.42":{"name":"维他豆奶六人拼","bucket":"零食","goods":"食品饮料","brand":"维他豆奶","price":"12","target":"6","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"维他奶原味豆奶 250ml×24 盒整箱，6 人各 4 盒，人均 12 元；植物蛋白，乳糖不耐也能喝，南门快递柜取。","img":"assets/images/products/063.jpg"},"1.1.3.43":{"name":"王老吉凉茶六人分","bucket":"零食","goods":"食品饮料","brand":"王老吉凉茶","price":"11","target":"6","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"王老吉凉茶 310ml×24 罐整箱，6 人各 4 罐，人均 11 元；吃火锅麻辣烫配着喝，近邻宝自取。","img":"assets/images/products/064.jpg"},"1.1.3.44":{"name":"高露洁牙膏五人拼","bucket":"日用品","goods":"日用百货","brand":"高露洁牙膏","price":"9","target":"5","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"高露洁牙膏 5 支装（不同功效），5 人各 1 支，人均 9 元；宿舍分用，独立包装好分，南门快递柜取。","img":"assets/images/products/065.jpg"},"1.1.3.45":{"name":"舒肤佳沐浴露四人拼","bucket":"日用品","goods":"日用百货","brand":"舒肤佳沐浴露","price":"18","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"舒肤佳沐浴露家庭装 1L×2 瓶，4 人拼单减运费，人均 18 元；宿舍共用，近邻宝取货，瓶子重需自备袋子。","img":"assets/images/products/066.jpg"},"1.1.3.46":{"name":"海飞丝洗发水两人拼","bucket":"日用品","goods":"日用百货","brand":"海飞丝洗发水","price":"32","target":"2","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"海飞丝去屑洗发水 750ml×2 瓶，2 人各 1 瓶，人均 32 元；拼单比单买划算，南门快递柜取。","img":"assets/images/products/067.jpg"},"1.1.3.47":{"name":"金纺柔顺剂四人拼","bucket":"日用品","goods":"日用百货","brand":"金纺柔顺剂","price":"15","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"金纺衣物柔顺剂 4L 桶装，4 人分装各 1L，人均 15 元；洗衣机烘干后衣服不硬，近邻宝取，需自备分装瓶。","img":"assets/images/products/068.jpg"},"1.1.3.48":{"name":"全棉时代洗脸巾六人拼","bucket":"日用品","goods":"日用百货","brand":"全棉时代洗脸巾","price":"13","target":"6","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"全棉时代洗脸巾 100 抽×6 包，6 人各 1 包，人均 13 元；棉柔不掉絮，宿舍洁面用，南门快递柜取。","img":"assets/images/products/069.jpg"},"1.1.3.49":{"name":"洁丽雅毛巾六人拼","bucket":"日用品","goods":"日用百货","brand":"洁丽雅毛巾","price":"9","target":"6","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"洁丽雅纯棉毛巾 6 条装，6 人各 1 条，人均 9 元；宿舍换新毛巾，独立包装卫生，近邻宝取。","img":"assets/images/products/070.jpg"},"1.1.3.50":{"name":"袜子整盒六人分","bucket":"日用品","goods":"服饰用品","brand":"袜子","price":"11","target":"6","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"男士纯棉袜子 12 双整盒，6 人各 2 双，人均 11 元；四季款，宿舍囤着换洗，南门快递柜取。","img":"assets/images/products/071.jpg"},"1.1.3.51":{"name":"垃圾袋整卷六人分","bucket":"日用品","goods":"日用百货","brand":"垃圾袋","price":"6","target":"6","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"加厚垃圾袋 100 只×3 卷，6 人各半卷，人均 6 元；宿舍值日用，近邻宝取，轻便好拿。","img":"assets/images/products/072.jpg"},"1.1.3.52":{"name":"宿舍拖鞋四人拼","bucket":"日用品","goods":"服饰用品","brand":"宿舍拖鞋","price":"12","target":"4","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"居家凉拖鞋 4 双装（不同码），4 人各 1 双，人均 12 元；宿舍洗澡穿，南门快递柜取。","img":"assets/images/products/073.jpg"},"1.1.3.53":{"name":"晨光笔记本五人分","bucket":"文具数码","goods":"学习用品","brand":"晨光笔记本","price":"8","target":"5","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"晨光 A5 笔记本 10 本装，5 人各 2 本，人均 8 元；记笔记、写作业通用，近邻宝取。","img":"assets/images/products/074.jpg"},"1.1.3.54":{"name":"得力文件夹五人拼","bucket":"文具数码","goods":"学习用品","brand":"得力文件夹","price":"6","target":"5","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"得力 A4 文件夹 10 个装，5 人各 2 个，人均 6 元；整理复习资料用，南门快递柜取。","img":"assets/images/products/075.jpg"},"1.1.3.55":{"name":"订书机四人拼","bucket":"文具数码","goods":"学习用品","brand":"得力订书机","price":"9","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"得力订书机＋订书钉套装 4 份，4 人各 1 份，人均 9 元；期末装订论文用，近邻宝取。","img":"assets/images/products/076.jpg"},"1.1.3.56":{"name":"便利贴五人拼","bucket":"文具数码","goods":"学习用品","brand":"便利贴","price":"5","target":"5","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"便利贴便签纸 5 色装，5 人各 1 份，人均 5 元；划重点、记待办，南门快递柜取。","img":"assets/images/products/077.jpg"},"1.1.3.57":{"name":"记号笔套装四人分","bucket":"文具数码","goods":"学习用品","brand":"记号笔","price":"8","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"记号笔套装（黑蓝红 6 支），4 人各 1 套，人均 8 元；考前划书、做标记，近邻宝取。","img":"assets/images/products/078.jpg"},"1.1.3.58":{"name":"剪刀四人拼","bucket":"文具数码","goods":"学习用品","brand":"得力办公剪刀","price":"7","target":"4","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"得力办公剪刀 4 把装，4 人各 1 把，人均 7 元；宿舍剪包装、裁纸通用，南门快递柜取。","img":"assets/images/products/079.jpg"},"1.1.3.59":{"name":"充电宝四人拼","bucket":"文具数码","goods":"数码产品","brand":"充电宝","price":"89","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"20000mAh 充电宝 4 个装（拼单价更低），4 人各 1 个，人均 89 元；数码类当面验货，近邻宝取。","img":"assets/images/products/080.jpg"},"1.1.3.60":{"name":"数据线五人拼","bucket":"文具数码","goods":"数码产品","brand":"数据线","price":"9","target":"5","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"Type-C 快充数据线 5 条装，5 人各 1 条，人均 9 元；宿舍常备，坏了随时换，南门快递柜取。","img":"assets/images/products/081.jpg"},"1.1.3.61":{"name":"U盘四人拼","bucket":"文具数码","goods":"数码产品","brand":"U盘","price":"35","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"64G USB3.0 U盘 4 个装，4 人各 1 个，人均 35 元；存课件、交作业，近邻宝取。","img":"assets/images/products/082.jpg"},"1.1.3.62":{"name":"无线鼠标四人拼","bucket":"文具数码","goods":"数码产品","brand":"无线鼠标","price":"29","target":"4","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"静音无线鼠标 4 个装，4 人各 1 个，人均 29 元；宿舍办公、图书馆用，南门快递柜取。","img":"assets/images/products/083.jpg"},"1.1.3.63":{"name":"手机壳四人拼","bucket":"文具数码","goods":"数码产品","brand":"手机壳","price":"15","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"硅胶防摔手机壳 4 个装（多机型），4 人各 1 个，人均 15 元；备注机型下单，近邻宝取。","img":"assets/images/products/084.jpg"},"1.1.3.64":{"name":"钢化膜五人拼","bucket":"文具数码","goods":"数码产品","brand":"钢化膜","price":"6","target":"5","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"手机钢化膜 5 张装（多机型），5 人各 1 张，人均 6 元；贴坏不心疼，南门快递柜取。","img":"assets/images/products/085.jpg"},"1.1.3.65":{"name":"燕麦片四人拼","bucket":"零食","goods":"食品饮料","brand":"燕麦片","price":"11","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"即食燕麦片 1kg 罐装，4 人分装各 250g，人均 11 元；开水冲开当早餐，不用锅，近邻宝取。","img":"assets/images/products/086.jpg"},"1.1.3.66":{"name":"黑芝麻糊五人拼","bucket":"零食","goods":"食品饮料","brand":"黑芝麻糊","price":"8","target":"5","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"黑芝麻糊 30 小袋装，5 人各 6 袋，人均 8 元；开水冲泡，养发养胃，南门快递柜取。","img":"assets/images/products/087.jpg"},"1.1.3.67":{"name":"蛋白粉四人拼","bucket":"零食","goods":"食品饮料","brand":"乳清蛋白粉","price":"45","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"乳清蛋白粉 1kg 桶装，4 人分装各 250g，人均 45 元；健身增肌用，近邻宝取，需自备分装袋。","img":"assets/images/products/088.jpg"},"1.1.3.68":{"name":"水果干四人拼","bucket":"零食","goods":"食品饮料","brand":"水果干","price":"16","target":"4","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"混合水果干 500g 装（芒果＋草莓＋菠萝），4 人分装，人均 16 元；开袋即食，宿舍囤着吃，南门快递柜取。","img":"assets/images/products/089.jpg"},"1.1.3.69":{"name":"全麦面包五人拼","bucket":"零食","goods":"食品饮料","brand":"全麦面包","price":"12","target":"5","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"全麦面包整箱（约 20 小袋），5 人各 4 袋，人均 12 元；当早餐，保质期短尽快吃，近邻宝取。","img":"assets/images/products/090.jpg"},"1.1.3.70":{"name":"挂面六人拼","bucket":"零食","goods":"食品饮料","brand":"挂面","price":"7","target":"6","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"挂面 1kg×6 把整箱，6 人各 1 把，人均 7 元；开水房煮或宿舍开水泡，南门快递柜取。","img":"assets/images/products/091.jpg"},"1.1.3.71":{"name":"口罩整盒六人分","bucket":"日用品","goods":"防护用品","brand":"口罩","price":"4","target":"6","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"一次性医用口罩 100 只装，6 人分各约 16 只，人均 4 元；换季备着，独立包装卫生，近邻宝取。","img":"assets/images/products/092.jpg"},"1.1.3.72":{"name":"消毒湿巾五人拼","bucket":"日用品","goods":"日用百货","brand":"消毒湿巾","price":"9","target":"5","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"75% 酒精湿巾 80 抽×5 包，5 人各 1 包，人均 9 元；宿舍擦桌子、擦手机，南门快递柜取。","img":"assets/images/products/093.jpg"},"1.1.3.73":{"name":"暖宝宝四人拼","bucket":"日用品","goods":"日用百货","brand":"暖宝宝","price":"8","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"暖宝宝贴 40 片装，4 人各 10 片，人均 8 元；天冷了备着，近邻宝取。","img":"assets/images/products/094.jpg"},"1.1.3.74":{"name":"衣架六人拼","bucket":"日用品","goods":"日用百货","brand":"衣架","price":"6","target":"6","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"防滑衣架 30 个装，6 人各 5 个，人均 6 元；宿舍晾衣服用，南门快递柜取。","img":"assets/images/products/095.jpg"},"1.1.2.01":{"name":"盒马果切凑起送三人拼","bucket":"餐饮","goods":"食品饮料","brand":"盒马果切","price":"","target":"3","place":"南门口快递架旁","deadline":"人满即截止","deadlineTime":"","desc":"盒马果切 39 元起送，3 人各一份（西瓜＋凤梨＋青提），送到南门口快递架旁等；满 3 份即截，当日 17:00 前送达。","img":"assets/images/products/005.jpg"},"1.1.1.05":{"name":"海底捞冒菜四人拼（外送）","bucket":"餐饮","goods":"食品饮料","brand":"海底捞冒菜","price":"24","target":"4","place":"30 楼楼下","deadline":"人满即截止","deadlineTime":"","desc":"海底捞外送冒菜套餐 4 人分（含米饭），人均 24 元，送到 30 楼楼下；宿舍不能用电，只有现成的冒菜，22:00 自取。","img":"assets/images/products/006.jpg"},"1.1.3.09":{"name":"达利园软面包三人分","bucket":"零食","goods":"食品饮料","brand":"达利园软面包","price":"12","target":"3","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"1500g 整箱软面包，3 人各 10 小包，人均 12 元；保质期 3 个月，当早餐，到近邻宝取。","img":"assets/images/products/015.jpg"},"1.1.1.01":{"name":"肯德基全家桶四人拼（外卖）","bucket":"餐饮","goods":"食品饮料","brand":"肯德基全家桶","price":"25.5","target":"4","place":"南门外卖取餐点","deadline":"18:00","deadlineTime":"18:00","desc":"南门肯德基宅急送全家桶，4 人分，人均 25.5 元含配送费；外卖只能送到南门外卖取餐点，18:30 自取，18:00 截单。","img":"assets/images/products/001.jpg"},"1.1.1.03":{"name":"蜜雪冰城满 12 减 3 四杯拼（外卖）","bucket":"餐饮","goods":"食品饮料","brand":"蜜雪冰城","price":"","target":"","place":"东门外卖取餐点","deadline":"21:00","deadlineTime":"21:00","desc":"满 12 减 3，凑 4 杯共 13 元，各点各的；送到东门外卖取餐点，21:00 截止，备注少冰。","img":"assets/images/products/003.jpg"},"1.1.1.04":{"name":"瑞幸第二杯半价两人拼（外卖）","bucket":"餐饮","goods":"食品饮料","brand":"瑞幸","price":"","target":"","place":"二教楼下自取点","deadline":"人满即截止","deadlineTime":"","desc":"第二杯半价，两杯各 9.9 元，拼一人各一杯；送到二教楼下自取点，早课 8:00 前送到。","img":"assets/images/products/004.jpg"},"1.1.1.02":{"name":"麦当劳 1+1 随心配四份拼（外卖）","bucket":"餐饮","goods":"食品饮料","brand":"麦当劳 1+1 随心配","price":"","target":"","place":"南门外卖取餐点","deadline":"12:00","deadlineTime":"12:00","desc":"凑外卖起送价，点 4 份 1+1 随心配，各自选，配送费按份均摊；送到南门外卖取餐点，午间 12:00 截单。","img":"assets/images/products/002.jpg"},"1.1.3.01":{"name":"山姆全脂牛奶六人拆箱","bucket":"零食","goods":"食品饮料","brand":"山姆全脂牛奶","price":"18.5","target":"6","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"山姆德国进口全脂牛奶 200ml×24 盒，6 人各 4 盒，人均 18.5 元；京东下单走校内近邻宝，凭取件码自取，常温可放。","img":"assets/images/products/007.jpg"},"1.1.3.02":{"name":"维达抽纸 24 包四人拼","bucket":"日用品","goods":"日用百货","brand":"维达抽纸","price":"9.2","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"维达超韧 3 层 100 抽×24 包整箱，4 人各 6 包，人均 9.2 元；到近邻宝自取，箱子大需自备袋子。","img":"assets/images/products/008.jpg"},"1.1.3.03":{"name":"洁柔抽纸 24 包五人拼","bucket":"日用品","goods":"日用百货","brand":"洁柔抽纸","price":"7.4","target":"5","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"洁柔 110 抽×24 大包整箱，5 人各 4—5 包，人均 7.4 元；到南门快递柜取，24 小时可拿。","img":"assets/images/products/009.jpg"},"1.1.3.04":{"name":"蓝月亮洗衣液 3kg 两人拼","bucket":"日用品","goods":"日用百货","brand":"蓝月亮洗衣液","price":"32","target":"2","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"3kg 瓶装第二瓶半价，2 人各一瓶，人均 32 元；宿舍楼下洗衣房用，到近邻宝取货，注明自提时间。","img":"assets/images/products/010.jpg"},"1.1.3.05":{"name":"露丝洗衣凝珠四盒拆拼","bucket":"日用品","goods":"日用百货","brand":"露丝洗衣凝珠","price":"12.9","target":"5","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"160 颗 4 盒装，5 人各 1 盒（约 32 颗），人均 12.9 元；宿舍洗衣机按次投放，到近邻宝取。","img":"assets/images/products/011.jpg"},"1.1.3.06":{"name":"蔬果园洗衣凝珠三人拼","bucket":"日用品","goods":"日用百货","brand":"蔬果园洗衣凝珠","price":"11.6","target":"3","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"68 颗茉莉山茶香，3 人各 22 颗，人均 11.6 元；拼满即截，南门快递柜自取。","img":"assets/images/products/012.jpg"},"1.1.3.07":{"name":"潘婷洗护套装两人拼","bucket":"日用品","goods":"日用百货","brand":"潘婷洗护套装","price":"49","target":"2","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"洗发 750g＋护发 750g 套装两套 8 折，2 人各一套，人均 49 元；到近邻宝取，太重需借小推车。","img":"assets/images/products/013.jpg"},"1.1.3.08":{"name":"安慕希酸奶两箱四人分","bucket":"零食","goods":"食品饮料","brand":"安慕希酸奶","price":"22","target":"4","place":"29 楼取货点","deadline":"人满即截止","deadlineTime":"","desc":"205g×12 盒整箱，2 箱共 24 盒，4 人各 6 盒，人均 22 元；常温存放不用冰箱，到 29 楼取货点分。","img":"assets/images/products/014.jpg"},"1.1.3.10":{"name":"豪士小小面包五人分","bucket":"零食","goods":"食品饮料","brand":"豪士小小面包","price":"4.8","target":"5","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"380g 整箱，5 人各 4 小包，人均 4.8 元；课间垫一口，南门快递柜自取。","img":"assets/images/products/016.jpg"},"1.1.3.11":{"name":"无穷盐焗鸡蛋两人拼","bucket":"零食","goods":"食品饮料","brand":"无穷盐焗鸡蛋","price":"12","target":"2","place":"校内自取点","deadline":"人满即截止","deadlineTime":"","desc":"16 只装 486g，2 人各 8 只，人均 12 元；开袋即食，不用锅，泡面搭档。","img":"assets/images/products/017.jpg"},"1.1.3.12":{"name":"今麦郎卤蛋 20 枚三人分","bucket":"零食","goods":"食品饮料","brand":"今麦郎卤蛋","price":"9","target":"3","place":"36 楼取货点","deadline":"人满即截止","deadlineTime":"","desc":"20 枚整袋，3 人各 6—7 枚，人均 9 元；独立包装，到 36 楼取货点自取。","img":"assets/images/products/018.jpg"},"1.1.3.13":{"name":"莫小仙自热火锅整箱六人分","bucket":"零食","goods":"食品饮料","brand":"莫小仙自热火锅","price":"15","target":"6","place":"校内自取点","deadline":"人满即截止","deadlineTime":"","desc":"整箱 6 盒（麻辣牛肉 4＋微辣 2），6 人各 1 盒，人均 15 元；自热不用电，开水房也不用去，宿舍可吃。","img":"assets/images/products/019.jpg"},"1.1.3.14":{"name":"海底捞自热火锅四人拼","bucket":"零食","goods":"食品饮料","brand":"海底捞自热火锅","price":"22","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"海底捞麻辣嫩牛自煮火锅 435g，4 人拼单减运费，人均 22 元；拆箱后按盒分，到近邻宝自取。","img":"assets/images/products/020.jpg"},"1.1.3.15":{"name":"康师傅红烧牛肉面四人分","bucket":"零食","goods":"食品饮料","brand":"康师傅红烧牛肉面","price":"13","target":"4","place":"校内自取点","deadline":"人满即截止","deadlineTime":"","desc":"24 袋整箱（红烧 8＋香辣 8＋酸菜 8），4 人各 6 袋，人均 13 元；开水房打水泡，宿舍无需电器。","img":"assets/images/products/021.jpg"},"1.1.3.16":{"name":"今麦郎大今野拉面四人拼","bucket":"零食","goods":"食品饮料","brand":"今麦郎大今野拉面","price":"11","target":"4","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"24 袋整箱，4 人各 6 袋，人均 11 元；面饼大，一袋够一顿，南门快递柜自取。","img":"assets/images/products/022.jpg"},"1.1.3.17":{"name":"晨鸣 A4 纸整箱四人分","bucket":"文具数码","goods":"学习用品","brand":"晨鸣 A4 纸","price":"21","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"70g 500 张×5 包整箱，4 人各 1—2 包，人均 21 元；期末打印用，到近邻宝取。","img":"assets/images/products/023.jpg"},"1.1.3.18":{"name":"齐心 A4 纸五人拼","bucket":"文具数码","goods":"学习用品","brand":"齐心 A4 纸","price":"15","target":"5","place":"打印店；32 楼取货点","deadline":"人满即截止","deadlineTime":"","desc":"70g 500 张×4 包，5 人各 1 包少一点，人均 15 元；打印店自取或到 32 楼取货点。","img":"assets/images/products/024.jpg"},"1.1.3.19":{"name":"倍思蓝牙耳机两副拼","bucket":"文具数码","goods":"数码产品","brand":"倍思蓝牙耳机","price":"89","target":"2","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"倍思 W04 半入耳，满 2 件 8 折，2 人各一副，人均 89 元；到近邻宝取，拆箱验货后再签收。","img":"assets/images/products/025.jpg"},"1.1.3.20":{"name":"红米 Buds 7S 两副拼","bucket":"文具数码","goods":"数码产品","brand":"红米 Buds 7S","price":"129","target":"","place":"南门快递柜","deadline":"人满即截止","deadlineTime":"","desc":"两款颜色各一，拼 1 人，人均 129 元；数码类需当面验货，南门快递柜自取。","img":"assets/images/products/026.jpg"},"1.1.3.21":{"name":"维达湿巾整箱四人分","bucket":"日用品","goods":"日用百货","brand":"维达湿巾","price":"16","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"80 片×12 包整箱，4 人各 3 包，人均 16 元；军训、体测擦汗用，到近邻宝取。","img":"assets/images/products/027.jpg"},"1.1.3.22":{"name":"金米兰挂耳咖啡三人分","bucket":"零食","goods":"食品饮料","brand":"金米兰挂耳咖啡","price":"32","target":"3","place":"校内自取点","deadline":"人满即截止","deadlineTime":"","desc":"10 包×2 袋共 20 包，3 人各 6—7 包，人均 32 元；开水冲，不用电器，早八必备。","img":"assets/images/products/028.jpg"},"1.1.3.23":{"name":"山姆每日坚果五人分","bucket":"零食","goods":"食品饮料","brand":"山姆每日坚果","price":"25","target":"5","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"900g/30 小包，5 人各 6 包，人均 25 元；独立小包，上课带着吃，到近邻宝取。","img":"assets/images/products/029.jpg"},"1.1.3.24":{"name":"十里螺香螺蛳粉三人拼","bucket":"零食","goods":"食品饮料","brand":"十里螺香螺蛳粉","price":"13","target":"3","place":"校内自取点","deadline":"人满即截止","deadlineTime":"","desc":"3 袋装清香型，3 人各 1 袋，人均 13 元；水煮型需开水房打水泡，宿舍开窗吃。","img":"assets/images/products/030.jpg"},"1.1.3.25":{"name":"斑马中性笔整盒五人分","bucket":"文具数码","goods":"学习用品","brand":"斑马中性笔","price":"11","target":"5","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"jj15 0.5mm 黑色 20 支套装，5 人各 4 支，人均 11 元；考试刷题用，到近邻宝取。","img":"assets/images/products/031.jpg"},"1.1.3.26":{"name":"蒙牛随变冰淇淋五人分","bucket":"零食","goods":"食品饮料","brand":"蒙牛随变冰淇淋","price":"24","target":"5","place":"南门快递柜旁","deadline":"人满即截止","deadlineTime":"","desc":"40 支整箱，5 人各 8 支，人均 24 元；需冷链，约在南门快递柜旁当面分，自备冰袋。","img":"assets/images/products/032.jpg"},"1.1.3.27":{"name":"伊利巧乐兹四人拼","bucket":"零食","goods":"食品饮料","brand":"伊利巧乐兹","price":"22","target":"4","place":"南门快递柜旁","deadline":"人满即截止","deadlineTime":"","desc":"30 支装 2150g，4 人各 7—8 支，人均 22 元；冷链送达后 30 分钟内分完，南门快递柜旁。","img":"assets/images/products/033.jpg"},"1.1.3.28":{"name":"农夫山泉 550ml 四人拼","bucket":"零食","goods":"食品饮料","brand":"农夫山泉 550ml","price":"9","target":"4","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"24 瓶整箱，4 人各 6 瓶，人均 9 元；宿舍喝水用，到近邻宝取，箱子重建议两人搬。","img":"assets/images/products/034.jpg"},"1.1.3.29":{"name":"usmile 电动牙刷两人拼","bucket":"日用品","goods":"日用百货","brand":"usmile 电动牙刷","price":"199","target":"2","place":"近邻宝","deadline":"人满即截止","deadlineTime":"","desc":"Y30 Pro 两支套盒减价，2 人各一支，人均 199 元；宿舍充电可用，到近邻宝取并当面验货。","img":"assets/images/products/035.jpg"}};
+
+(function () {
+  'use strict';
+
+  /* ---------- 本地存储 ---------- */
+  var store = {
+    get: function (k, d) {
+      try { var raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : (d === undefined ? null : d); }
+      catch (e) { return d === undefined ? null : d; }
+    },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function norm(s) { return String(s == null ? '' : s).replace(/\s/g, ''); }
+  function user() { return store.get('qmzy_user', null); }
+  function profile() { return store.get('qmzy_profile', {}) || {}; }
+  function joinedMap() { return store.get('qmzy_joined', {}) || {}; }
+  function createdList() { return store.get('qmzy_created', []) || []; }
+  function jcount(id) { return joinedMap()[id] || 0; }
+
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  function allPindan() {
+    var arr = [];
+    for (var id in QMZY_ITEMS) if (QMZY_ITEMS.hasOwnProperty(id)) {
+      var it = QMZY_ITEMS[id];
+      arr.push({ id: id, name: it.name, bucket: it.bucket, goods: it.goods, brand: it.brand,
+        price: it.price, target: it.target, place: it.place, deadline: it.deadline,
+        deadlineTime: it.deadlineTime, desc: it.desc, img: it.img });
+    }
+    return createdList().concat(arr);
+  }
+  function findPindan(id) {
+    if (QMZY_ITEMS[id]) { var o = QMZY_ITEMS[id]; var c = { id: id }; for (var k in o) c[k] = o[k]; return c; }
+    var cs = createdList();
+    for (var i = 0; i < cs.length; i++) if (cs[i].id === id) return cs[i];
+    return null;
+  }
+  function formatDeadline(d) {
+    return d && d.deadlineTime ? (d.deadlineTime + ' 截止') : (d && d.deadline ? d.deadline : '人满即截止');
+  }
+  function isDone(d) {
+    var t = parseInt(d.target || '0', 10);
+    return t > 0 && jcount(d.id) >= t;
+  }
+
+  /* ---------- 路由 ---------- */
+  var VIEWS = ['login', 'home', 'plaza', 'detail', 'create', 'mine', 'profile', 'orders', 'credit', 'help', 'rules', 'guide'];
+  var NAVMAP = { home: 'home', plaza: 'plaza', detail: 'plaza', create: 'create', mine: 'mine', profile: 'mine', orders: 'mine', credit: 'mine', help: 'help', rules: 'help', guide: 'help' };
+  var TITLES = { login: '登录', home: '首页', plaza: '拼单广场', detail: '拼单详情', create: '发布拼单', mine: '我的', profile: '个人资料设置', orders: '个人拼单管理', credit: '信用评价', help: '规则与帮助', rules: '平台规则', guide: '帮助指引' };
+  var pendingRoute = '';
+  var currentRoute = '';
+
+  function parseHash() {
+    var raw = location.hash.replace(/^#\/?/, '');
+    var qs = '';
+    var qi = raw.indexOf('?');
+    if (qi >= 0) { qs = raw.slice(qi + 1); raw = raw.slice(0, qi); }
+    var route = raw || 'home';
+    if (VIEWS.indexOf(route) < 0) route = 'home';
+    var params = {};
+    if (qs) {
+      qs.split('&').forEach(function (pair) {
+        if (!pair) return;
+        var kv = pair.split('=');
+        params[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' '));
+      });
+    }
+    return { route: route, params: params };
+  }
+
+  function show(route, params) {
+    VIEWS.forEach(function (v) {
+      var el = document.getElementById('v-' + v);
+      if (el) el.style.display = (v === route) ? (v === 'login' ? 'flex' : 'block') : 'none';
+    });
+    document.getElementById('tabbar').style.display = (route === 'login') ? 'none' : '';
+    document.querySelector('footer.site-footer').style.display = (route === 'login') ? 'none' : '';
+
+    var navKey = NAVMAP[route] || '';
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-nav') === navKey);
+    });
+
+    var chip = document.getElementById('chipName');
+    var u = user();
+    chip.textContent = (u && u.nickname) ? u.nickname : '同学';
+    document.getElementById('logoutLink').style.display = u ? '' : 'none';
+    document.getElementById('userChip').style.display = u ? '' : 'none';
+    document.getElementById('authBtns').style.display = u ? 'none' : '';
+
+    currentRoute = route;
+    document.title = TITLES[route] + ' · 齐民要术校园拼单平台';
+    window.scrollTo(0, 0);
+
+    if (route === 'plaza') {
+      if (params && params.cat) pz.cat = params.cat;
+      initPlaza();
+    }
+    if (route === 'login') { switchAuth((params && params.tab === 'register') ? 'register' : 'login'); renderAuthEntry(); }
+    if (route === 'detail') renderDetail(params.id || '');
+    if (route === 'mine') renderMine();
+    if (route === 'profile') fillProfile();
+    if (route === 'orders') renderOrders();
+    if (route === 'credit') renderCredit();
+  }
+
+  function route() {
+    var r = parseHash();
+    var u = user();
+    if (!u && r.route !== 'login') {
+      var back = r.route + (r.params.id ? '?id=' + encodeURIComponent(r.params.id) : '');
+      pendingRoute = back;
+      toast('先登录或注册一下，就能进“' + (TITLES[r.route] || '首页') + '”了');
+      location.hash = '#/login?redirect=' + encodeURIComponent(back);
+      return;
+    }
+    if (u && r.route === 'login') { location.hash = '#/' + (r.params.redirect || 'home'); return; }
+    show(r.route, r.params);
+  }
+
+  /* ---------- 账号：注册 / 登录 / 退出 ---------- */
+  var USERS_KEY = 'qmzy_users';
+
+  function getUsers() { return store.get(USERS_KEY, []) || []; }
+  function saveUsers(list) { return store.set(USERS_KEY, list); }
+  function findUser(name) {
+    var n = String(name || '').trim();
+    var list = getUsers();
+    for (var i = 0; i < list.length; i++) if (list[i].username === n) return list[i];
+    return null;
+  }
+  function findUserByAccount(acc) {
+    var key = String(acc || '').trim();
+    var list = getUsers();
+    for (var i = 0; i < list.length; i++) if (list[i].username === key) return list[i];
+    for (var i = 0; i < list.length; i++) if (list[i].nickname && list[i].nickname === key) return list[i];
+    return null;
+  }
+  function syncProfile(u) {
+    var p = profile();
+    p.nickname = u.nickname || u.username;
+    if (u.dept) p.dept = u.dept;
+    if (u.floor) p.floor = u.floor;
+    store.set('qmzy_profile', p);
+  }
+  function setSession(u) {
+    store.set('qmzy_user', { username: u.username, nickname: u.nickname || u.username, dept: u.dept || '', at: Date.now() });
+    syncProfile(u);
+  }
+  function normFloor(v) {
+    var s = norm(v);
+    if (!s) return { ok: true, value: '' };
+    var m = /^(\d{1,2})(楼|层)?$/.exec(s);
+    if (!m) return { ok: false, msg: '楼层请填 1—30 的数字，如：30楼' };
+    var n = parseInt(m[1], 10);
+    if (n < 1 || n > 30) return { ok: false, msg: '楼层只能是 1—30 楼' };
+    return { ok: true, value: n + '楼' };
+  }
+
+  var authTabs = document.querySelectorAll('.auth-tab');
+  var loginFormEl = document.getElementById('loginForm');
+  var registerFormEl = document.getElementById('registerForm');
+  var knownBox = document.getElementById('knownUsers');
+
+  function switchAuth(which) {
+    var tt = document.getElementById('authTitle'), ss = document.getElementById('authSub');
+    if (tt) tt.textContent = (which === 'login') ? '欢迎回来' : '加入齐民要术';
+    if (ss) ss.textContent = (which === 'login') ? '登录齐民要术，继续你的校园拼单' : '注册即可发布拼单、参与拼单，认识更多校友';
+    var nl = document.getElementById('navLogin'), nr = document.getElementById('navRegister');
+    if (nl && nr) { nl.classList.toggle('active', which === 'login'); nr.classList.toggle('active', which === 'register'); }
+    authTabs.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-auth') === which); });
+    loginFormEl.hidden = which !== 'login';
+    registerFormEl.hidden = which !== 'register';
+    document.getElementById('loginError').textContent = '';
+    document.getElementById('registerError').textContent = '';
+    if (knownBox) knownBox.hidden = (which !== 'login') || !getUsers().length;
+    var first = which === 'login' ? document.getElementById('loginUser') : document.getElementById('regUser');
+    if (first) first.focus();
+  }
+  authTabs.forEach(function (b) {
+    b.addEventListener('click', function () { switchAuth(b.getAttribute('data-auth')); });
+  });
+  document.querySelectorAll('[data-auth-link]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      switchAuth(a.getAttribute('data-auth-link'));
+      document.querySelector('.auth-card').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    });
+  });
+
+  function renderAuthEntry() {
+    var cnt = document.getElementById('authSideCount');
+    if (cnt) cnt.textContent = Object.keys(QMZY_ITEMS).length;
+    var u = user();
+    var banner = document.getElementById('authBanner'), bname = document.getElementById('authBannerName');
+    if (u && banner && bname) {
+      bname.textContent = u.nickname || u.username;
+      banner.hidden = false;
+    } else if (banner) {
+      banner.hidden = true;
+    }
+    var list = getUsers();
+    var showKnown = list.length > 0 && !loginFormEl.hidden;
+    knownBox.hidden = !showKnown;
+    if (!list.length) return;
+    document.getElementById('knownList').innerHTML = list.map(function (x) {
+      var nick = x.nickname && x.nickname !== x.username ? '（' + esc(x.nickname) + '）' : '';
+      return '<button type="button" class="known-chip" data-u="' + esc(x.username) + '">' + esc(x.username) + nick + '</button>';
+    }).join('');
+    document.querySelectorAll('.known-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.getElementById('loginUser').value = btn.getAttribute('data-u');
+        document.getElementById('loginPwd').value = '';
+        document.getElementById('loginError').textContent = '';
+        document.getElementById('loginPwd').focus();
+      });
+    });
+  }
+  var authSwitchEl = document.getElementById('authSwitch');
+  if (authSwitchEl) authSwitchEl.addEventListener('click', function (e) {
+    e.preventDefault();
+    store.del('qmzy_user');
+    var b = document.getElementById('authBanner');
+    if (b) b.hidden = true;
+    toast('已退出，可登录其他账号');
+  });
+
+  var logoutEl = document.getElementById('logoutLink');
+  if (logoutEl) logoutEl.addEventListener('click', function (e) {
+    e.preventDefault();
+    store.del('qmzy_user');
+    toast('已退出登录');
+    if (location.hash.replace(/^#/, '') === '/login') { route(); }
+    else { location.hash = '#/login'; }
+  });
+
+  // 密码框初始为 text，聚焦时才切 password —— 防浏览器密码管理器乱填
+  ['loginPwd', 'regPwd', 'regPwd2'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('focus', function () { el.type = 'password'; });
+    el.addEventListener('blur', function () { if (!el.value) el.type = 'text'; });
+  });
+
+  function goAfterAuth() {
+    pendingRoute = '';
+    location.hash = '#/home';
+    route();
+    renderAuthEntry();
+  }
+
+  loginFormEl.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = document.getElementById('loginError');
+    err.textContent = '';
+    var acc = document.getElementById('loginUser').value.trim();
+    var pwd = document.getElementById('loginPwd').value;
+    if (!acc || !pwd) { err.textContent = '用户名和密码都得填'; return; }
+    var u = findUserByAccount(acc);
+    if (!u) { err.textContent = '这个用户名还没注册，点上面的"注册"建一个'; return; }
+    if (u.password !== pwd) { err.textContent = '密码不对，再想想'; return; }
+    setSession(u);
+    toast('登录成功，欢迎回来：' + (u.nickname || u.username));
+    goAfterAuth();
+  });
+
+  registerFormEl.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = document.getElementById('registerError');
+    err.textContent = '';
+    var username = document.getElementById('regUser').value.trim();
+    var nickname = document.getElementById('regNick').value.trim() || username;
+    var p1 = document.getElementById('regPwd').value;
+    var p2 = document.getElementById('regPwd2').value;
+    var dept = document.getElementById('regDept').value.trim();
+    var fl = normFloor(document.getElementById('regFloor').value);
+    if (username.length < 2) { err.textContent = '用户名至少 2 个字符'; return; }
+    if (p1.length < 6) { err.textContent = '密码至少 6 位'; return; }
+    if (p1 !== p2) { err.textContent = '两次输入的密码不一样'; return; }
+    if (!fl.ok) { err.textContent = fl.msg; return; }
+    if (findUser(username)) { err.textContent = '这个用户名被占了，换一个'; return; }
+    var list = getUsers();
+    list.push({ username: username, password: p1, nickname: nickname, dept: dept, floor: fl.value, createdAt: new Date().toISOString() });
+    if (!saveUsers(list)) { err.textContent = '本机存不下，换个浏览器试试'; return; }
+    setSession(list[list.length - 1]);
+    toast('注册成功，已自动登录：' + username);
+    goAfterAuth();
+  });
+
+  document.getElementById('logoutLink').addEventListener('click', function () {
+    store.del('qmzy_user');
+    pendingRoute = '';
+  });
+
+  /* ---------- 拼单广场 ---------- */
+  var pz = { cat: '', keyword: '', building: '', status: '', sort: 'deadline', ready: false };
+  var CATS = ['全部', '餐饮', '零食', '日用品', '文具数码'];
+
+  function cardNode(d) {
+    var node = document.createElement('article');
+    node.className = 'pindan-card';
+    node.setAttribute('data-local-id', d.id);
+    var thumb = d.img ? '<img class="thumb" src="' + esc(d.img) + '" alt="' + esc(d.name) + '" loading="lazy">'
+                      : '<div class="thumb noimg">' + esc(d.bucket || '拼单') + '</div>';
+    var price = d.price ? (esc(d.price) + ' 元 / 份') : '价格面议';
+    node.innerHTML =
+      thumb +
+      '<div class="info">' +
+        '<h3 class="name">' + esc(d.name) + '<span class="tag">' + esc(d.bucket || '其他') + '</span></h3>' +
+        '<div class="price">' + price + '</div>' +
+        '<div class="meta">' + joinLine(d) + '<br>截止：' + esc(formatDeadline(d)) + '<br>取货：' + esc(d.place || '校内自取点') + '</div>' +
+        '<a class="detail-link" href="#/detail?id=' + encodeURIComponent(d.id) + '">查看详情 →</a>' +
+      '</div>';
+    return node;
+  }
+
+  function joinLine(d) {
+    var t = parseInt(d.target || '0', 10);
+    var j = jcount(d.id);
+    if (!t) return '招募中';
+    return j + ' / ' + t + ' 人 · ' + (j >= t ? '已成团' : '招募中');
+  }
+
+  function fillJoinCounts() {
+    document.querySelectorAll('#plazaList .pindan-card[data-id]').forEach(function (node) {
+      var id = node.getAttribute('data-id');
+      var d = findPindan(id);
+      var span = node.querySelector('.jcount');
+      if (d && span) span.textContent = joinLine(d);
+    });
+  }
+
+  function initPlaza() {
+    if (!pz.ready) {
+      pz.ready = true;
+      document.getElementById('searchBtn').addEventListener('click', function () {
+        pz.keyword = document.getElementById('keyword').value.trim(); renderPlaza();
+      });
+      document.getElementById('keyword').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { pz.keyword = this.value.trim(); renderPlaza(); }
+      });
+      document.getElementById('buildingFilter').addEventListener('change', function () {
+        var v = this.value;
+        if (v === '本楼' && !norm(profile().floor)) {
+          toast('请先在“个人资料设置”里填写楼层，再用“本楼”筛选');
+          this.value = '';
+          return;
+        }
+        pz.building = v; renderPlaza();
+      });
+      document.getElementById('stateFilter').addEventListener('change', function () { pz.status = this.value; renderPlaza(); });
+      document.getElementById('sortFilter').addEventListener('change', function () { pz.sort = this.value; renderPlaza(); });
+      document.getElementById('clearBtn').addEventListener('click', function () {
+        pz.cat = ''; pz.keyword = ''; pz.building = ''; pz.status = ''; pz.sort = 'deadline';
+        document.getElementById('keyword').value = '';
+        document.getElementById('buildingFilter').value = '';
+        document.getElementById('stateFilter').value = '';
+        document.getElementById('sortFilter').value = 'deadline';
+        renderCats(); renderPlaza();
+      });
+    }
+    renderCats();
+    renderPlaza();
+  }
+
+  function renderCats() {
+    document.getElementById('catFilters').innerHTML = CATS.map(function (c) {
+      var v = c === '全部' ? '' : c;
+      return '<a class="filter-item' + (pz.cat === v ? ' active' : '') + '" data-cat="' + v + '">' + c + '</a>';
+    }).join('');
+    document.querySelectorAll('#catFilters .filter-item').forEach(function (el) {
+      el.addEventListener('click', function () { pz.cat = el.getAttribute('data-cat'); renderCats(); renderPlaza(); });
+    });
+  }
+
+  function renderPlaza() {
+    var box = document.getElementById('plazaList');
+    var hint = document.getElementById('floorHint');
+    var floor = norm(profile().floor);
+    var building = pz.building;
+
+    hint.textContent = (building === '本楼' && floor) ? ('“本楼”按您填写的 ' + floor + ' 筛选') : '';
+
+    // 本楼：优先按楼层号匹配取货地点
+    var matchBuilding = function (place) {
+      if (!building) return true;
+      var p = norm(place);
+      if (building === '本楼') {
+        if (!floor) return false;
+        return p.indexOf(floor) >= 0 || p.indexOf('本楼') >= 0;
+      }
+      return p.indexOf(norm(building)) >= 0;
+    };
+
+    var items = allPindan();
+    var kept = [];
+    var kw = pz.keyword;
+
+    items.forEach(function (d) {
+      if (pz.cat && d.bucket !== pz.cat) return;
+      if (kw && ((d.name || '') + ' ' + (d.desc || '') + ' ' + (d.brand || '')).indexOf(kw) < 0) return;
+      if (!matchBuilding(d.place || '')) return;
+      var t = parseInt(d.target || '0', 10);
+      var j = jcount(d.id);
+      if (pz.status === '已成团' && !(t > 0 && j >= t)) return;
+      if (pz.status === '招募中' && t > 0 && j >= t) return;
+      kept.push(d);
+    });
+
+    if (pz.sort === 'priceAsc') kept.sort(function (a, b) { return (parseFloat(a.price) || 9999) - (parseFloat(b.price) || 9999); });
+    else if (pz.sort === 'priceDesc') kept.sort(function (a, b) { return (parseFloat(b.price) || 0) - (parseFloat(a.price) || 0); });
+
+    // 首次进入时把 95 张静态卡节点收进缓存池，之后按筛选结果重新挂载
+    if (!pz.pool) {
+      pz.pool = {};
+      pz.localPool = {};
+      box.querySelectorAll('.pindan-card[data-id]').forEach(function (n) { pz.pool[n.getAttribute('data-id')] = n; });
+    }
+
+    box.innerHTML = '';
+    var frag = document.createDocumentFragment();
+    kept.forEach(function (d) {
+      var node = pz.pool[d.id];
+      if (!node) {
+        var key = 'L' + d.id;
+        node = pz.localPool[key] || cardNode(d);
+        pz.localPool[key] = node;
+      }
+      frag.appendChild(node);
+    });
+    box.appendChild(frag);
+
+    if (!kept.length) {
+      var e = document.createElement('div');
+      e.className = 'empty';
+      e.innerHTML = '没有找到符合条件的拼单，试试清除筛选或<a href="#/create">自行发布拼单</a>。';
+      box.appendChild(e);
+    }
+
+    document.getElementById('resultCount').textContent = '共 ' + kept.length + ' 条结果';
+    fillJoinCounts();
+  }
+
+  /* ---------- 详情 ---------- */
+  function renderDetail(id) {
+    var box = document.getElementById('detailBox');
+    var d = findPindan(id);
+    if (!d) {
+      box.innerHTML = '<div class="empty">未找到该拼单。<a href="#/plaza">返回拼单广场</a></div>';
+      return;
+    }
+    var t = parseInt(d.target || '0', 10);
+    var j = jcount(d.id);
+    var done = t > 0 && j >= t;
+    var pct = t > 0 ? Math.min(100, Math.round(j / t * 100)) : 0;
+    var mine = createdList().some(function (x) { return x.id === d.id; });
+
+    var imgHtml = d.img
+      ? '<img class="detail-img" src="' + esc(d.img) + '" alt="' + esc(d.name) + '">'
+      : '<div class="detail-image">商品图片</div>';
+
+    box.innerHTML =
+      '<div class="detail-top">' +
+        '<div class="detail-media">' + imgHtml + '</div>' +
+        '<div>' +
+          '<h1 class="detail-name">' + esc(d.name) + '</h1>' +
+          '<div class="detail-price">' + (d.price ? '¥' + esc(d.price) + ' / 份' : '价格面议') + '</div>' +
+          '<div class="detail-spec">商品类别：' + esc(d.goods || d.bucket || '其他') + '　　商品规格：' + esc(d.brand || '见拼单说明') + '</div>' +
+          '<div class="progress-box">' +
+            '<div class="progress-head"><strong>拼单进度</strong><span class="state">' + (done ? '已成团' : '拼单中') + '</span></div>' +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="progress-foot">当前 ' + j + ' 人 / 目标 ' + (t || '—') + ' 人　·　截止：' + esc(formatDeadline(d)) + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="grid-3">' +
+        '<div class="card"><h3 class="section-title">取货信息</h3><p style="color:var(--muted);margin:0">取货地点：' + esc(d.place) + '<br>取货时间：到货后通知</p></div>' +
+        '<div class="card"><h3 class="section-title">发起者信息</h3><p style="color:var(--muted);margin:0">发起者：校园用户 A<br>信用分：92</p><p style="margin:8px 0 0"><a href="#/credit">查看信用评价 →</a></p></div>' +
+        '<div class="card"><h3 class="section-title">拼单说明</h3><p style="color:var(--muted);margin:0">' + esc((d.desc || '').slice(0, 90)) + '<br>付款由参与双方自行约定。</p></div>' +
+      '</div>' +
+      '<p style="color:var(--muted);font-size:13px">报名后可在“我的”查看进度。</p>' +
+      '<div class="detail-actions">' +
+        '<a class="btn ghost" href="#/plaza">返回列表</a>' +
+        (mine
+          ? '<a class="btn ghost" href="#/orders">管理我的拼单</a>'
+          : '<button class="btn" id="joinBtn"' + (done ? ' disabled' : '') + '>' + (done ? '已成团' : '参与拼单') + '</button>') +
+      '</div>';
+
+    var joinBtn = document.getElementById('joinBtn');
+    if (joinBtn) joinBtn.addEventListener('click', function () {
+      var m = joinedMap();
+      m[d.id] = (m[d.id] || 0) + 1;
+      store.set('qmzy_joined', m);
+      toast('已加入拼单，正在跳转到“我的拼单”');
+      setTimeout(function () { location.hash = '#/orders'; }, 600);
+    });
+  }
+
+  /* ---------- 发布 ---------- */
+  document.getElementById('createForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var deadline = (f.deadline.value || '').trim() || '人满即截止';
+    var item = {
+      id: 'local-' + Date.now(),
+      name: (f.name.value || '').trim(),
+      bucket: f.bucket.value,
+      goods: f.bucket.value,
+      brand: '见拼单说明',
+      price: f.price.value,
+      target: f.target.value,
+      deadline: deadline,
+      deadlineTime: (/^\d{1,2}:\d{2}$/.test(deadline) ? deadline : ''),
+      place: (f.place.value || '').trim(),
+      img: (f.image.value || '').trim(),
+      desc: (f.desc.value || '').trim() || ('由校园用户发布的拼单。' + (f.pickNote.value ? '取货说明：' + f.pickNote.value : '')),
+      local: true
+    };
+    var cs = createdList();
+    cs.unshift(item);
+    store.set('qmzy_created', cs);
+    toast('发布成功，正在跳转到“我的拼单”');
+    setTimeout(function () { location.hash = '#/orders'; }, 600);
+  });
+
+  /* ---------- 我的 ---------- */
+  function renderMine() {
+    var p = profile();
+    var u = user() || {};
+    var name = p.nickname || u.nickname || '同学';
+    document.getElementById('nickname').textContent = name;
+    document.getElementById('avatar').textContent = name.charAt(0);
+    var bits = [];
+    if (p.dept) bits.push(p.dept);
+    if (p.building) bits.push(p.building);
+    if (p.floor) bits.push(p.floor);
+    document.getElementById('dept').textContent = bits.length ? bits.join(' · ') : '北大在校学生';
+    var jm = joinedMap();
+    document.getElementById('ongoingCount').textContent = createdList().length + Object.keys(jm).length;
+
+    var recent = createdList().slice(0, 3).map(function (d) { return '· 我发起的：' + esc(d.name); });
+    Object.keys(jm).slice(0, 3).forEach(function (id) {
+      var d = findPindan(id);
+      if (d) recent.push('· 我参与的：' + esc(d.name));
+    });
+    document.getElementById('recent').innerHTML = recent.length
+      ? recent.map(function (s) { return '<p style="color:var(--muted);margin:0 0 6px">' + s + '</p>'; }).join('')
+      : '<p style="color:var(--muted2);margin:0">暂无最近动态，去<a href="#/plaza">拼单广场</a>看看吧。</p>';
+  }
+
+  /* ---------- 个人资料 ---------- */
+  var FIELD_KEYS = ['nickname', 'realname', 'dept', 'grade', 'building', 'floor', 'bio', 'phone', 'wechat', 'pickup'];
+  var CHECK_KEYS = ['showPindan', 'notify', 'showCredit'];
+
+  function fillProfile() {
+    var p = profile();
+    var u = user() || {};
+    var form = document.getElementById('profileForm');
+    if (!p.nickname && u.nickname) { form.elements.nickname.value = u.nickname; }
+    if (u.sid) form.elements.sidShow.value = u.sid;
+    Object.keys(p).forEach(function (k) {
+      var el = form.elements[k];
+      if (!el) return;
+      if (el.type === 'checkbox') el.checked = !!p[k]; else el.value = p[k];
+    });
+  }
+  function collectProfile() {
+    var form = document.getElementById('profileForm');
+    var out = {};
+    FIELD_KEYS.forEach(function (k) { out[k] = (form.elements[k].value || '').trim(); });
+    CHECK_KEYS.forEach(function (k) { out[k] = form.elements[k].checked; });
+    return out;
+  }
+  document.getElementById('draftBtn').addEventListener('click', function () {
+    store.set('qmzy_profile', collectProfile()); toast('草稿已保存');
+  });
+  document.getElementById('profileForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = collectProfile();
+    if (data.floor) {
+      var n = parseInt((data.floor.match(/\d+/) || [''])[0], 10);
+      if (!n || n < 1 || n > 30) { toast('楼层请填 1—30 楼，例如“30楼”'); return; }
+      data.floor = n + '楼';
+      document.getElementById('profileForm').elements.floor.value = data.floor;
+    }
+    store.set('qmzy_profile', data);
+    toast('资料已保存');
+    setTimeout(function () { location.hash = '#/mine'; }, 500);
+  });
+
+  /* ---------- 我的拼单 ---------- */
+  var orderTab = 'created';
+  function orderCard(d, mode) {
+    var t = parseInt(d.target || '0', 10);
+    var c = jcount(d.id);
+    var done = t > 0 && c >= t;
+    var ops = mode === 'created'
+      ? '<button class="btn ghost sm" data-act="urge">催单</button><button class="btn ghost sm" data-act="cancel">取消</button>'
+      : '<button class="btn ghost sm" data-act="quit">退出</button><a class="btn ghost sm" href="#/detail?id=' + encodeURIComponent(d.id) + '">查看详情</a>';
+    return '<div class="order-card">' +
+      '<div class="grow"><h4>' + esc(d.name) + '<span class="state-pill' + (done ? ' done' : '') + '">' + (done ? '已成团' : '招募中') + '</span></h4>' +
+      '<div class="meta">' + (t ? (c + '/' + t + ' 人　·　') : '') + '截止：' + esc(formatDeadline(d)) + '　·　取货：' + esc(d.place || '—') + '</div></div>' +
+      '<div class="ops">' + ops + '</div>' +
+    '</div>';
+  }
+  function renderOrders() {
+    var html = '';
+    if (orderTab === 'created') {
+      var cs = createdList();
+      html = cs.length ? cs.map(function (d) { return orderCard(d, 'created'); }).join('') : orderEmpty();
+    } else if (orderTab === 'joined') {
+      var jm = joinedMap();
+      var list = Object.keys(jm).map(function (id) { return findPindan(id); }).filter(Boolean);
+      html = list.length ? list.map(function (d) { return orderCard(d, 'joined'); }).join('') : orderEmpty();
+    } else {
+      html = '<div class="card"><h3 class="section-title">成团通知</h3>' +
+        '<p style="color:var(--muted)">暂无通知。参与拼单达到成团人数后，这里会显示成团、配送、待取件、已完成等状态。</p></div>';
+    }
+    document.getElementById('orderList').innerHTML = html;
+    document.querySelectorAll('#orderList .ops button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        toast(b.getAttribute('data-act') === 'cancel' ? '已取消该拼单' : '操作已记录');
+      });
+    });
+  }
+  function orderEmpty() {
+    return '<div class="empty">暂无记录。<a href="#/plaza">去拼单广场</a>看看有什么可以参加的。</div>';
+  }
+  document.querySelectorAll('#orderTabs .tab').forEach(function (el) {
+    el.addEventListener('click', function () {
+      orderTab = el.getAttribute('data-tab');
+      document.querySelectorAll('#orderTabs .tab').forEach(function (x) { x.classList.remove('active'); });
+      el.classList.add('active'); renderOrders();
+    });
+  });
+
+  /* ---------- 信用评价 ---------- */
+  var CREDIT_DATA = [
+    { type: 'received', who: '参与者 小李', star: '★★★★★', text: '发起人按时到取货点分发，包装完好，下次还来。', date: '2026-11-28', pindan: '肯德基全家桶四人拼' },
+    { type: 'received', who: '参与者 小王', star: '★★★★★', text: '沟通及时，人数满了第一时间通知，体验很好。', date: '2026-11-25', pindan: '蜜雪冰城四杯拼' },
+    { type: 'sent', who: '发起人 小张', star: '★★★★☆', text: '参与者按时取货，配合度高。', date: '2026-11-22', pindan: '维达抽纸四人拼' },
+    { type: 'received', who: '参与者 小陈', star: '★★★★★', text: '商品与描述一致，取货地点方便。', date: '2026-11-18', pindan: '山姆牛奶六人拆箱' }
+  ];
+  var creditTab = 'all';
+  function renderCredit() {
+    var items = CREDIT_DATA.filter(function (d) { return creditTab === 'all' || d.type === creditTab; });
+    document.getElementById('creditList').innerHTML = items.length ? items.map(function (d) {
+      return '<div class="card" style="margin-bottom:12px">' +
+        '<div style="display:flex;justify-content:space-between"><strong>' + esc(d.who) + '</strong><span style="color:#AC5006">' + d.star + '</span></div>' +
+        '<p style="color:var(--text);margin:8px 0">' + esc(d.text) + '</p>' +
+        '<div style="font-size:12px;color:var(--muted2)">' + d.date + '　·　关联拼单：' + esc(d.pindan) + '</div>' +
+      '</div>';
+    }).join('') : '<div class="empty">该分类下暂无评价记录。</div>';
+  }
+  document.querySelectorAll('#creditTabs .tab').forEach(function (el) {
+    el.addEventListener('click', function () {
+      creditTab = el.getAttribute('data-tab');
+      document.querySelectorAll('#creditTabs .tab').forEach(function (x) { x.classList.remove('active'); });
+      el.classList.add('active'); renderCredit();
+    });
+  });
+
+  /* ---------- 常见问题 / 目录跳转 / 搜索 ---------- */
+  document.querySelectorAll('.faq-item').forEach(function (it) {
+    it.querySelector('.faq-q').addEventListener('click', function () { it.classList.toggle('open'); });
+  });
+  document.querySelectorAll('.doc-sidebar a[data-jump]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var id = a.getAttribute('data-jump');
+      var target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var siblings = a.parentNode.querySelectorAll('a');
+      siblings.forEach(function (x) { x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+  function guideSearch() {
+    var kw = document.getElementById('guideSearch').value.trim();
+    if (!kw) { toast('请输入关键词'); return; }
+    var content = document.getElementById('docContent');
+    if (content.textContent.indexOf(kw) >= 0) toast('已找到相关内容，见右侧正文');
+    else toast('未找到相关指引，请换个关键词');
+  }
+  document.getElementById('guideSearchBtn').addEventListener('click', guideSearch);
+  document.getElementById('guideSearch').addEventListener('keydown', function (e) { if (e.key === 'Enter') guideSearch(); });
+
+  /* ---------- 启动 ---------- */
+  (function () {
+    var n = document.querySelectorAll('#plazaList .pindan-card').length;
+    var mc = document.getElementById('metaCount');
+    if (mc && n) mc.textContent = n;
+
+    var counts = {};
+    for (var id in QMZY_ITEMS) if (QMZY_ITEMS.hasOwnProperty(id)) {
+      var b = QMZY_ITEMS[id].bucket || '其他';
+      counts[b] = (counts[b] || 0) + 1;
+    }
+    document.querySelectorAll('[data-cat-count]').forEach(function (el) {
+      var k = el.getAttribute('data-cat-count');
+      el.textContent = (counts[k] || 0) + ' 单';
+    });
+  })();
+  // 每个子页面顶部包一层横幅，把标题和面包屑放进去
+  document.querySelectorAll('.view').forEach(function (v) {
+    var id = v.id.replace(/^v-/, '');
+    if (id === 'home' || id === 'login') return;
+    var h = v.querySelector('.page-title');
+    if (!h) return;
+    var ART = { plaza: 'a', create: 'd', detail: 'c', mine: 'b', profile: 'e', orders: 'f', credit: 'f', help: 'd', rules: 'a', guide: 'd' };
+    var hero = document.createElement('div');
+    hero.className = 'subhero';
+    hero.setAttribute('data-art', ART[id] || 'a');
+    var art = document.createElement('div');
+    art.className = 'sub-art';
+    art.setAttribute('aria-hidden', 'true');
+    hero.appendChild(art);
+    var inner = document.createElement('div');
+    inner.className = 'subhero-in';
+    hero.appendChild(inner);
+    v.insertBefore(hero, v.firstChild);
+    inner.appendChild(h);
+    var bc = v.querySelector('.breadcrumb');
+    if (bc && bc.parentNode === v) inner.appendChild(bc);
+  });
+
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
